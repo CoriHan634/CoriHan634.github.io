@@ -1,0 +1,24 @@
+{
+  "airbrush.png": {
+    "download": "https://h5.starii.com/airbrush-web/assets/ab-logo.png",
+    "source": "https://airbrush.com/",
+    "notes": "官网页眉和页脚使用的图标；原始文件为 64 × 64 的透明 PNG。建议以 48–64 CSS px 的小尺寸显示，并在旁边使用 HTML 公司名称。"
+  },
+  "bombardier.svg": {
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/98/Bombardier_2024.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bombardier_2024.svg",
+    "official_source_record": "https://bombardier.com/en",
+    "notes": "2024 年 Bombardier 文字标志的原始 SVG，尺寸为 220 × 40。Wikimedia 来源记录将其归属注明为 Bombardier Inc./Lippincott，并列出官方网站；未重新绘制或修改颜色。来源记录将文字标志标记为公有领域，商标仍归其权利人所有。"
+  },
+  "holt-renfrew.svg": {
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Holt_Renfrew_logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Holt_Renfrew_logo.svg",
+    "official_source_record": "https://www.holtrenfrew.com/en/h/Womens",
+    "notes": "原始黑色 SVG 文字标志；来源记录注明图像来自 Holt Renfrew 官方网站；未在本地修改。来源记录将文字标志标记为公有领域，商标仍归其权利人所有。"
+  },
+  "walk-with-web.png": {
+    "download": "https://www.walkwithweb.org/assets/img/logo_link.png",
+    "source": "https://www.walkwithweb.org/Public/index.php",
+    "notes": "官方网站链接的图像。原始文件为 830 × 305 的 PNG，包含黑色 Walk With Web 标志及说明文字；未在本地修改。"
+  }
+}

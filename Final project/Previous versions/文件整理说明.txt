@@ -1,0 +1,11 @@
+文件整理：2026-12-03
+
+当前使用版本：Final project/Cori Han | Portfolio.html（原第三版）
+当前资源文件夹：Final project/portfolio-assets/，请与 HTML 一起保留。
+
+本目录保留原始粉色版本、第一版、第二版及其资源；Backups 内为历史备份。
+最早的原始文件名为「 Cori.html」，开头空格沿用原文件名。
+第一版共享图片路径已调整为 ../../Assets/，其余旧页面内容未改。
+
+如需恢复整理前结构，先将当前 portfolio-assets 改回 cori-portfolio-v3，并将当前 HTML 的 portfolio-assets/ 引用改回 cori-portfolio-v3/；将本目录的三个旧 HTML、cori-portfolio、cori-portfolio-v2 和 Backups 移回 Final project；将当前 HTML 改回 Cori-portfolio-v3.html；第一版图片路径 ../../Assets/ 改回 ../Assets/。
+整理前的原始 HTML 和说明也存放在 Backups/Before-folder-organization-2026-12-03/ 中。

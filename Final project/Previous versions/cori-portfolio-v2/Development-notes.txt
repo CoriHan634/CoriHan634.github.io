@@ -1,0 +1,119 @@
+第二版新增说明
+本版入口：Cori-portfolio-v2.html；独立资源：cori-portfolio-v2/。
+保留原版 Cori-portfolio.html、原版样式脚本和最早的粉色版本，不做修改。
+保留用户最近修改的首页按钮：Explore my work 跳到 #experience；Contact Me 跳到 #contact。
+仅在新版补齐原版首页按钮容器缺失的闭合标签。
+
+UICrit 项目以团队项目呈现，双方共同参与；背景只有一句话。
+采用 Bootstrap 标签页 Skills、Tools、Project Visuals。
+Tools 为带有 caption 和 scope 的真实 HTML 表格，使用 table-responsive。
+标签页 ID 全部使用 uicrit 前缀；顶部导航样式限定在 navbar 内，避免样式冲突。
+标签页切换由已有 Bootstrap bundle 负责，无新增切换库。
+用户禁用脚本时三个面板仍可阅读。
+
+三幅图直接提取自用户报告中的嵌入 PNG，没有重绘或更改数据。
+images/uicrit/figure-sources.json 保存来源页码和原始文件指纹。
+View Report 与 View Presentation 在新标签页打开；报告及演示文件保留原样。
+原始报告与演示稿的总行数、部分 Low 类别指标存在不一致，新版不另写准确率或这些指标。
+不把演示稿的重要性示意条宽度当成真实百分比。
+项目技能仅列实际使用的方法；K-means 和异常检测只保留在一般课程技能概览中。
+MAMP、Visual Studio Code、PHP 和 MySQL 属于用户确认的技能，不标为 UICrit 项目工具。
+所有网页访客可见文字为英文，自定义源码注释和开发说明为中文。
+
+CORI HAN — 本地作品集版本开发说明
+
+在浏览器中打开 ../Cori-portfolio-v2.html，或在 VS Code 中使用 Live Server 打开。
+请让 cori-portfolio-v2 文件夹与该 HTML 文件保持在同一级目录，无需执行构建步骤。
+原始文件 " Cori.html" 单独保留，不在本次修改范围内。
+网页中访客可见的文字使用英语；开发说明和自定义源码注释使用中文。
+品牌名称、技术标识、文件路径与 URL 保持原样。
+
+文件说明
+portfolio.css — 配色、字体、间距、响应式布局与动效。
+portfolio.js — 导航与滚动入场效果的少量增强代码。
+fonts/ — 本地 Plus Jakarta Sans 字体、字体声明及 OFL 许可证；无需在线字体服务。
+vendor/ — Bootstrap 5.3.9，与 week9-inclass.html 课堂练习使用的版本相同。
+logos/ — 已下载的公司标志；sources.json 记录素材来源。
+第三方 vendor 文件中的版权声明、许可证与原始注释保持原样，不翻译。
+
+设计中运用的课堂概念
+1. 语义化 HTML：使用 header、nav、main、section、article、footer 和清晰的标题层级。
+2. 锚点链接：每个导航项目通过区块的 id 跳转到同一页面中的对应位置。
+3. 链接行为：外部项目和 LinkedIn 使用 target="_blank"，并配合
+   rel="noopener noreferrer"；邮件链接使用 mailto:。
+   首页 Contact Me 链接到 #contact，使用 CSS 平滑滚动；
+   Contact 的 Download Resume 使用相对路径与 download 属性保存本地 PDF。
+4. Bootstrap 响应式网格：项目卡片使用 col-lg-6，在桌面宽度下一行两张，平板和手机单列；
+   技能卡片使用 col-lg-4，在大屏幕上一行三张，手机窄屏时内容纵向排列。
+5. Bootstrap 卡片：以图片区域、项目标题、说明和链接构成统一的项目展示单元。
+   工作经历保留横向的文字与公司标志布局。
+6. Bootstrap 轮播：三个手动切换的画面，包含前后箭头、位置指示点、键盘操作
+   和触摸支持，不自动播放。
+7. 列表：工作成果与技能使用列表标记组织。
+8. CSS 变量与媒体查询：统一配色，并根据屏幕宽度调整字号和布局。
+9. CSS 过渡：使用轻微的鼠标悬停反馈与平滑锚点滚动。
+10. 少量自定义 JavaScript：一次性的滚动入场效果与当前导航下划线。
+    这些属于 HTML/CSS 基础之上的扩展；JavaScript 不可用时，内容仍可阅读。
+    Bootstrap 的折叠菜单和轮播也依赖其 JavaScript 组件。
+
+最终设计反思可讨论的选择
+大写标题、克制的暖白与炭黑配色、细边框和适当留白，将 Significant Other 与
+Mobius 的视觉参考转化为适合个人 CV 阅读的版式。公司标志与对应经历放在一起，
+让访客同时理解雇主身份和经历内容。项目图像与文字说明分区呈现，轮播用于
+展示同一项目的不同设计阶段。
+动效短暂，并用于帮助访客理解位置与交互状态。减少动态效果的系统偏好会关闭
+过渡动画和平滑滚动。可见的键盘焦点和跳过导航链接提供其他浏览方式。
+反思时应区分课堂已经使用的 HTML、CSS、Bootstrap 组件与后来增加的自定义脚本，
+并结合实际的屏幕尺寸、键盘操作和减少动态效果测试说明修改过程。
+
+项目图片与字体
+六张原始截图来自仓库根目录 Assets；第二版独立复制在 images/ 中，没有裁切或改写。
+MoveSafe 轮播第一张：hifi1.png 与 hifi2.png，展示手机最终原型。
+MoveSafe 轮播第二张：watch1.png 与 watch2.png，展示手表最终原型。
+MoveSafe 轮播第三张：lowfidality.png，展示早期手表手绘稿。
+HEC 文章图片：bloghec.png，保留原始法语截图，网页说明和按钮保持英文。
+截图通过 HTML/CSS 组合，使用 object-fit: contain 保持完整比例。
+MoveSafe 每张轮播画面的整个图片区域链接到 Figma，提示为 View Figma project。
+HEC 图片区域直接链接到法语文章，提示为 Read article。
+链接仍在新标签页打开，已删除图片下方重复的链接和原来的放大图片提示。
+轮播前后箭头及位置指示点位于图片链接外，点击时只切换画面。
+由于手机截图为竖版，轮播区域设置最小高度；较窄屏幕改为单列项目布局。
+
+图书馆提案和 Notion 论文作为书面项目保留，使用纯文字研究卡片。
+卡片展示项目主题、已有描述、方法标签与交付形式，已删除所有空图片区域。
+当前未提供两份文档的公开链接，因此不添加虚构的下载或阅读全文按钮。
+
+正文使用本地 Plus Jakarta Sans，主要描述为 16–17px，导航约 14px，标签约 13px。
+大标题仍使用原有 Arial 无衬线字体，保持大写标题的比例与风格。
+浏览器标签页标题为 Cori Han | Portfolio V2。
+
+内容与链接
+MoveSafe 和 AirBrush 的链接来自用户提供的 CV 文档。
+法语文章链接由用户提供：
+https://digital.hec.ca/blog/accessibilite-numerique-paiement/
+该文章的图片上使用英语 Read article，文章本身保留法语。
+图书馆项目提案和 Notion 研究尚无用户提供的公开 URL，因此卡片使用说明标签，
+不添加没有实际目标的项目访问链接。
+教育经历每所学校精选三门课程，课程栏加宽；桌面尽量保持单行，窄屏自然换行。
+McGill 展示 User Experience、Machine Learning 和 Data Mining。
+HEC 展示 Web Analytics、Marketing 和 Statistics。
+Université de Montréal 展示 Social Psychology、Cognitive Processes 和 Quantitative Analysis。
+Quantitative Analysis 是 Quantitative Analysis in Psychology 的简洁展示名称，避免与 HEC 的 Statistics 重复。
+HEC 使用 Coursework in Business Analytics，年份为用户确认的 2024；
+该表述反映课程学习经历，不暗示已取得证书。
+Experience 卡片只保留日期、公司和职位，删除每张卡片重复的 EXPERIENCE 标签。
+Machine Learning 和 Data Mining 属于 McGill 的课程，不归入 HEC。
+Walk With Web 是尚未开始的 Jan–Apr 2027 Upcoming Project。
+应明确标示为即将开展的项目，不把计划任务写成已经完成的工作或成果。
+邮件地址沿用原始本地 HTML 中的地址。
+Contact 包含 Email、LinkedIn、Download Resume 三个入口。
+简历保存于 documents/Cori-Han-Resume.pdf，内容直接复制自用户提供的
+Ruijie_Cori_Han_Business_Resume_Nov2026 copy.pdf，未修改 PDF。
+
+参考来源
+以下两条课堂文件路径均从仓库根目录开始：
+课堂框架：Class-Exercises/week9-inclass.html
+主题样式方法：Assets/CSS/mystyle_bootstrap.css
+Bootstrap 轮播文档：https://getbootstrap.com/docs/5.3/components/carousel/
+视觉参考：https://significantother.ca/
+视觉参考：https://mobius.framer.website/

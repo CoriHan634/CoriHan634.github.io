@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 浏览器标签页标题 -->
+  <title>Cori Han ✦ | Marketing · Analytics · Information</title>
+
+  <!-- 引入 Google Fonts 英文展示衬线体 (Playfair Display) 与现代无衬线体 (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. 全局配色与字体变量 (修改这里的色值即可一键调整全站风格)
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF6F2;             /* 主背景：暖奶油象牙白 */
+      --card-white: #FFFFFF;           /* 卡片底色：纯白 */
+      --border-subtle: #EFE5E3;        /* 卡片细边框：浅暖灰粉 */
+      --accent-burgundy: #8A3B53;      /* 核心强调色：复古勃艮第酒红 */
+      --accent-burgundy-hover: #732E43;/* 按钮悬停深酒红 */
+      --pill-blush: #F6E8EC;           /* 浅粉标签底色：柔雾樱花粉 */
+      --pill-blush-hover: #EED8DF;     /* 标签悬停底色 */
+      --ink-dark: #231F20;             /* 主标题与深色按钮：暖炭黑 */
+      --ink-body: #5C5556;             /* 正文段落文字：深灰褐 */
+      --ink-muted: #8E8385;            /* 眉标与年份辅助文字：浅灰褐 */
+      --footer-bg: #211D1A;            /* 底部页脚背景：深咖啡黑 */
+      --shadow-card: 0 6px 28px rgba(74, 44, 54, 0.045);
+      --shadow-float: 0 12px 32px rgba(35, 31, 32, 0.10);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 20px;             /* 卡片圆角大小 */
+      --radius-pill: 999px;            /* 胶囊按钮圆角 */
+    }
+
+    /* 基础样式重置 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth; /* 点击导航栏平滑滚动到对应区域 */
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      /* 背景局部柔雾粉光晕渐变，还原模板高级质感 */
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(246, 232, 236, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 12% 55%, rgba(246, 232, 236, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 80% 88%, rgba(246, 232, 236, 0.7) 0%, transparent 45%);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 页面内容居中容器 */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ==========================================================================
+       2. 顶部悬浮毛玻璃导航栏 (Navbar)
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 242, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(239, 229, 227, 0.7);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-body);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-burgundy);
+    }
+
+    /* 导航栏右侧酒红色快捷联系胶囊按钮 */
+    .nav-cta {
+      background: var(--accent-burgundy);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 2px 8px rgba(138, 59, 83, 0.25);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-burgundy-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       3. 通用板块眉标与双色衬线大标题 (Section Headers)
+       ========================================================================== */
+    section {
+      padding: 76px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    /* 眉标右侧细横线装饰 */
+    .eyebrow::after {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: #D6C3C7;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 3.6vw, 2.85rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--ink-dark);
+      margin-bottom: 36px;
+    }
+
+    .section-title span.accent {
+      color: var(--accent-burgundy);
+    }
+
+    /* ==========================================================================
+       4. Hero 首屏区域 (左文右图 + 4栏数据指标)
+       ========================================================================== */
+    .hero {
+      padding: 64px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3.2rem, 5.5vw, 4.6rem);
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--ink-dark);
+      margin-bottom: 24px;
+    }
+
+    .hero-title .name-accent {
+      display: block;
+      color: var(--accent-burgundy);
+      font-weight: 600;
+    }
+
+    .hero-bio {
+      font-size: 0.98rem;
+      color: var(--ink-body);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    /* 通用柔雾粉圆角标签 */
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pill-blush);
+      color: var(--accent-burgundy);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease;
+    }
+
+    .pill-tag:hover {
+      background: var(--pill-blush-hover);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #383234;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      border: 1px solid #DFD3D1;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-burgundy);
+      color: var(--accent-burgundy);
+      transform: translateY(-2px);
+    }
+
+    /* 右侧个人照片框与双悬浮状态角标 */
+    .hero-photo-wrap {
+      position: relative;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .hero-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 26px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #EAD8D5 0%, #D5B8B9 100%);
+      box-shadow: 0 18px 42px rgba(74, 44, 54, 0.12);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      text-align: center;
+      padding: 24px;
+      color: #6B4C52;
+    }
+
+    .photo-placeholder span {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .photo-placeholder small {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    /* 右上角坐标徽章 */
+    .badge-location {
+      position: absolute;
+      top: 22px;
+      right: -18px;
+      background: rgba(164, 96, 114, 0.92);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 6px 18px rgba(138, 59, 83, 0.25);
+    }
+
+    /* 左下角求职状态悬浮卡片 */
+    .badge-status {
+      position: absolute;
+      bottom: 22px;
+      left: -24px;
+      background: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-float);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2E9E66;
+      box-shadow: 0 0 0 4px rgba(46, 158, 102, 0.16);
+      flex-shrink: 0;
+    }
+
+    .status-text strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-dark);
+      line-height: 1.25;
+    }
+
+    .status-text span {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    /* 首屏底部 4 栏关键数字指标 */
+    .hero-stats {
+      margin-top: 56px;
+      padding-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 160px));
+      gap: 24px;
+    }
+
+    .stat-item .stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      font-weight: 600;
+      color: var(--accent-burgundy);
+      line-height: 1.15;
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       5. Education & Learning 教育背景横向卡片
+       ========================================================================== */
+    .edu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .edu-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(74, 44, 54, 0.08);
+    }
+
+    .edu-banner {
+      padding: 24px 20px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    /* 三所学校的专属色系渐变横幅 */
+    .edu-banner.mcgill {
+      background: linear-gradient(135deg, #5C1924 0%, #8E2434 100%);
+    }
+
+    .edu-banner.hec {
+      background: linear-gradient(135deg, #16304B 0%, #244B73 100%);
+    }
+
+    .edu-banner.udem {
+      background: linear-gradient(135deg, #1B473B 0%, #2B6B59 100%);
+    }
+
+    .edu-banner-icon {
+      font-size: 1.5rem;
+    }
+
+    .edu-banner-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .edu-banner-name {
+      font-size: 0.74rem;
+      opacity: 0.9;
+      line-height: 1.35;
+    }
+
+    .edu-content {
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .edu-info h3 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .edu-info p {
+      font-size: 0.88rem;
+      color: var(--ink-body);
+      margin-bottom: 12px;
+    }
+
+    .edu-year {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    /* ==========================================================================
+       6. Work Experience 工作与实习经历卡片
+       ========================================================================== */
+    .work-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+      transition: transform 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .work-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .work-company h3 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .work-company .role {
+      font-size: 0.84rem;
+      color: var(--ink-body);
+      margin-top: 2px;
+    }
+
+    .work-meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .work-meta .date {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    /* 4 宫格浅粉业绩 KPI 小方块 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: var(--pill-blush);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi-box .kpi-val {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      line-height: 1.2;
+    }
+
+    .kpi-box .kpi-lbl {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .work-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .work-bullets li {
+      font-size: 0.84rem;
+      color: var(--ink-body);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .work-bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent-burgundy);
+      font-size: 0.8rem;
+    }
+
+    /* 右侧工作配图区域 */
+    .work-visual {
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F3E5E7 0%, #E5CFD3 100%);
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--accent-burgundy);
+    }
+
+    .work-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       7. Work & Projects 项目案例网格 (2列对称)
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #DFC7CC;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .project-cat {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .project-idx {
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      color: #D2BFC3;
+    }
+
+    .project-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.86rem;
+      color: var(--ink-body);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .project-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .project-metrics {
+      display: flex;
+      gap: 22px;
+    }
+
+    .pm-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--ink-dark);
+    }
+
+    .pm-item span {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .circle-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-body);
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .project-card:hover .circle-arrow {
+      background: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       8. Skills & Strengths 3×2 能力矩阵网格
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 26px;
+    }
+
+    .skill-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.82rem;
+      color: var(--ink-body);
+    }
+
+    .skill-list li::before {
+      content: "• ";
+      color: var(--accent-burgundy);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       9. Say Hello 联系方式与个人亮点双栏区域
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 34px;
+    }
+
+    .contact-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .contact-card h3 em {
+      color: var(--accent-burgundy);
+      font-style: italic;
+    }
+
+    .contact-intro {
+      font-size: 0.88rem;
+      color: var(--ink-body);
+      margin-bottom: 20px;
+    }
+
+    .drop-label {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .contact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #FCF9F8;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .contact-row:hover {
+      border-color: var(--accent-burgundy);
+      background: var(--pill-blush);
+    }
+
+    .contact-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--pill-blush);
+      color: var(--accent-burgundy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-detail strong {
+      font-size: 0.84rem;
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    .btn-burgundy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-burgundy);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-burgundy:hover {
+      background: var(--accent-burgundy-hover);
+      transform: translateY(-2px);
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mini-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .open-list, .fun-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-dark);
+    }
+
+    .open-list li::before {
+      content: "✦ ";
+      color: var(--accent-burgundy);
+      margin-right: 6px;
+    }
+
+    .open-callout {
+      margin-top: 18px;
+      background: var(--pill-blush);
+      border: 1px solid rgba(138, 59, 83, 0.18);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .open-callout-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      margin-bottom: 6px;
+    }
+
+    .open-callout p {
+      font-size: 0.78rem;
+      color: var(--ink-body);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       10. 深色页脚 (Footer) & 复制成功提示浮窗 (Toast)
+       ========================================================================== */
+    footer {
+      background: var(--footer-bg);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 44px 20px;
+      margin-top: 40px;
+    }
+
+    footer .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    footer .footer-sub {
+      font-size: 0.74rem;
+      color: #A89E9A;
+      letter-spacing: 0.08em;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       11. 手机与平板响应式适配 (Responsive)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .edu-card,
+      .work-card,
+      .projects-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .badge-location {
+        right: 12px;
+      }
+      .badge-status {
+        left: 12px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .skills-grid,
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 顶部导航栏 (可在此修改顶部菜单项) ==================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <!-- 左上角个人品牌署名 -->
+      <a href="#" class="brand">Cori Han <span>✦</span></a>
+
+      <!-- 中间锚点导航菜单 -->
+      <nav class="nav-links">
+        <a href="#about">ABOUT</a>
+        <a href="#education">EDUCATION</a>
+        <a href="#work">WORK</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <!-- 右上角酒红色联系胶囊按钮 -->
+      <a href="#contact" class="nav-cta">Say Hello</a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. Hero 首屏主视觉区域 ==================== -->
+  <section class="hero" id="about">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- 左侧：个人头衔、简介、亮点标签与主按钮 -->
+        <div>
+          <div class="hero-eyebrow">MARKETING · ANALYTICS · INFORMATION</div>
+          <h1 class="hero-title">
+            Hi, I'm
+            <span class="name-accent">Cori.</span>
+          </h1>
+          <p class="hero-bio">
+            McGill Master of Information Studies candidate with hands-on experience in Influencer Marketing, Luxury Brand Management, and Project Coordination across Meitu Airbrush, Bombardier, Holt Renfrew (Lancôme &amp; L'Oréal), Tencent, and ByteDance.
+          </p>
+
+          <!-- 个人核心背景胶囊标签 -->
+          <div class="hero-pills">
+            <span class="pill-tag">🎓 McGill MISt '27</span>
+            <span class="pill-tag">📊 HEC Business Analytics</span>
+            <span class="pill-tag">✨ Global KOL &amp; Brand Growth</span>
+            <span class="pill-tag">🌐 Trilingual: EN / FR / CN</span>
+          </div>
+
+          <!-- 双行动按钮 -->
+          <div class="hero-actions">
+            <a href="#work" class="btn-primary">View My Work →</a>
+            <a href="#contact" class="btn-secondary">Say Hello</a>
+          </div>
+        </div>
+
+        <!-- 右侧：个人照片卡片及双悬浮角标 -->
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-frame">
+            <!-- 替换照片说明：将个人照片命名为 portrait.jpg 放在与本 HTML 相同的文件夹中即可自动显示 -->
+            <img src="portrait.jpg" alt="Cori Han Portrait"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="photo-placeholder" style="display:none;">
+              <span>Cori Han ✦</span>
+              <small>Place "portrait.jpg" in this folder to display your photo</small>
+            </div>
+          </div>
+
+          <!-- 右上角城市年份胶囊 -->
+          <div class="badge-location">@ Montreal 2026</div>
+
+          <!-- 左下角求职方向悬浮白卡 -->
+          <div class="badge-status">
+            <span class="status-dot"></span>
+            <div class="status-text">
+              <strong>Open to Opportunities</strong>
+              <span>MKT / Growth / PM Roles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 首屏底部 4 栏核心成绩数字 -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">INDUSTRY ROLES</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">WORKING LANGUAGES</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">CREATOR CAMPAIGNS</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4</div>
+          <div class="stat-label">SECTORS COVERED</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. Education & Learning 教育背景 ==================== -->
+  <section id="education">
+    <div class="container">
+      <div class="eyebrow">ACADEMIC BACKGROUND</div>
+      <h2 class="section-title">
+        Education &amp; <span class="accent">Learning</span>
+      </h2>
+
+      <div class="edu-stack">
+        <!-- 教育经历 1：麦吉尔大学 -->
+        <article class="edu-card">
+          <div class="edu-banner mcgill">
+            <div class="edu-banner-icon">🎓</div>
+            <span class="edu-banner-pill">McGill · QS #29</span>
+            <div class="edu-banner-name">McGill University<br>Montreal, Canada</div>
+          </div>
+          <div class="edu-content">
+            <div class="edu-info">
+              <h3>McGill University</h3>
+              <p>Master of Information Studies (MISt) — User Experience, Information Architecture &amp; AI Systems</p>
+              <span class="pill-tag">TCPS 2: CORE 2022 Certified</span>
+            </div>
+            <div class="edu-year">2025 – 2027</div>
+          </div>
+        </article>
+
+        <!-- 教育经历 2：HEC Montréal -->
+        <article class="edu-card">
+          <div class="edu-banner hec">
+            <div class="edu-banner-icon">📊</div>
+            <span class="edu-banner-pill">HEC Montréal</span>
+            <div class="edu-banner-name">Business Analytics<br>Montreal, Canada</div>
+          </div>
+          <div class="edu-content">
+            <div class="edu-info">
+              <h3>HEC Montréal</h3>
+              <p>Certificate in Business Analytics — Data Mining, Machine Learning &amp; Digital Marketing</p>
+              <span class="pill-tag">Data-Driven Growth</span>
+            </div>
+            <div class="edu-year">2024 – Present</div>
+          </div>
+        </article>
+
+        <!-- 教育经历 3：蒙特利尔大学 -->
+        <article class="edu-card">
+          <div class="edu-banner udem">
+            <div class="edu-banner-icon">🏛️</div>
+            <span class="edu-banner-pill">UdeM · B.Sc.</span>
+            <div class="edu-banner-name">Université de Montréal<br>Montreal, Canada</div>
+          </div>
+          <div class="edu-content">
+            <div class="edu-info">
+              <h3>Université de Montréal</h3>
+              <p>Bachelor of Psychology — Cognitive Psychology, Behavioral Research &amp; Teaching Assistant</p>
+              <span class="pill-tag">Former VP · UdeM CSSA</span>
+            </div>
+            <div class="edu-year">2018 – 2022</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. Work Experience 实习与工作经历 ==================== -->
+  <section id="work">
+    <div class="container">
+      <div class="eyebrow">PROFESSIONAL EXPERIENCE</div>
+      <h2 class="section-title">
+        Work <span class="accent">Experience</span>
+      </h2>
+
+      <div class="work-stack">
+        <!-- 工作经历 1：美图 Airbrush -->
+        <article class="work-card">
+          <div>
+            <div class="work-header">
+              <div class="work-company">
+                <h3>Meitu · Airbrush</h3>
+                <div class="role">Influencer Marketing Specialist · Global Creator Growth</div>
+              </div>
+              <div class="work-meta">
+                <span class="date">2026</span>
+                <span class="pill-tag">AI Photo · KOL</span>
+              </div>
+            </div>
+
+            <!-- 4 宫格粉色业绩指标 -->
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-val">100+</div>
+                <div class="kpi-lbl">KOL COLLABS</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">Multi-Agency</div>
+                <div class="kpi-lbl">PARTNERSHIPS</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">End-to-End</div>
+                <div class="kpi-lbl">LICENSING</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">NA / Global</div>
+                <div class="kpi-lbl">MARKETS</div>
+              </div>
+            </div>
+
+            <ul class="work-bullets">
+              <li>Led creator sourcing, brief alignment, content licensing, and cross-border payment workflows with talent agencies (Grail Talent, Stride Social).</li>
+              <li>Built automated tracking sheets with custom Regex extraction to streamline creator handle validation and campaign ROI reporting.</li>
+            </ul>
+          </div>
+
+          <!-- 右侧配图：同目录放入 work-meitu.jpg 即可显示 -->
+          <div class="work-visual">
+            <img src="work-meitu.jpg" alt="Meitu Airbrush Campaign"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div style="display:none;">
+              <strong>Meitu · Airbrush</strong><br>
+              <small style="opacity:0.75;">(Replace with work-meitu.jpg)</small>
+            </div>
+          </div>
+        </article>
+
+        <!-- 工作经历 2：庞巴迪 Bombardier -->
+        <article class="work-card">
+          <div>
+            <div class="work-header">
+              <div class="work-company">
+                <h3>Bombardier</h3>
+                <div class="role">Project Management Intern · Montreal</div>
+              </div>
+              <div class="work-meta">
+                <span class="date">Jan 2025 – Dec 2025</span>
+                <span class="pill-tag">Aerospace · PM</span>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-val">12 Mos</div>
+                <div class="kpi-lbl">TENURE</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">Cross-Func</div>
+                <div class="kpi-lbl">ALIGNMENT</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">100%</div>
+                <div class="kpi-lbl">MILESTONE TRACK</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">EN / FR</div>
+                <div class="kpi-lbl">BILINGUAL OPS</div>
+              </div>
+            </div>
+
+            <ul class="work-bullets">
+              <li>Coordinated cross-functional project schedules, stakeholder deliverables, and operational risk logs across engineering and business teams.</li>
+              <li>Standardized reporting dashboards and documentation workflows to improve visibility on milestone progress.</li>
+            </ul>
+          </div>
+
+          <!-- 右侧配图：同目录放入 work-bombardier.jpg 即可显示 -->
+          <div class="work-visual">
+            <img src="work-bombardier.jpg" alt="Bombardier Internship"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div style="display:none;">
+              <strong>Bombardier Aerospace</strong><br>
+              <small style="opacity:0.75;">(Replace with work-bombardier.jpg)</small>
+            </div>
+          </div>
+        </article>
+
+        <!-- 工作经历 3：Holt Renfrew (Lancôme & L'Oréal) -->
+        <article class="work-card">
+          <div>
+            <div class="work-header">
+              <div class="work-company">
+                <h3>Holt Renfrew · Lancôme &amp; L'Oréal</h3>
+                <div class="role">Brand Business Manager · Luxury Beauty Retail</div>
+              </div>
+              <div class="work-meta">
+                <span class="date">Nov 2023 – Dec 2024</span>
+                <span class="pill-tag">Luxury · Brand</span>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-val">2 Brands</div>
+                <div class="kpi-lbl">PORTFOLIO</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">VIP</div>
+                <div class="kpi-lbl">CLIENTELING</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">Stock Opt</div>
+                <div class="kpi-lbl">INVENTORY</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">FMCG</div>
+                <div class="kpi-lbl">RETAIL OPS</div>
+              </div>
+            </div>
+
+            <ul class="work-bullets">
+              <li>Managed counter P&amp;L, inventory optimization, and promotional activations for Lancôme and L'Oréal at Canada's premier luxury retailer.</li>
+              <li>Drove repeat conversion through personalized VIP clienteling, beauty consultations, and cross-category bundling.</li>
+            </ul>
+          </div>
+
+          <!-- 右侧配图：同目录放入 work-holt.jpg 即可显示 -->
+          <div class="work-visual">
+            <img src="work-holt.jpg" alt="Holt Renfrew Brand Management"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div style="display:none;">
+              <strong>Holt Renfrew · Luxury Beauty</strong><br>
+              <small style="opacity:0.75;">(Replace with work-holt.jpg)</small>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. Work & Projects 精选项目案例 ==================== -->
+  <section id="projects">
+    <div class="container">
+      <div class="eyebrow">CASE STUDIES</div>
+      <h2 class="section-title">
+        Work &amp; <span class="accent">Projects</span>
+      </h2>
+
+      <div class="projects-grid">
+        <!-- 项目 01 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-cat">AI PRODUCT · SERVICE DESIGN</span>
+              <span class="project-idx">01</span>
+            </div>
+            <h3>McGill Libraries AI Virtual Reference Triage</h3>
+            <p class="project-desc">
+              Authored a full project management proposal for a hybrid AI-assisted virtual reference triage layer, routing routine student inquiries automatically while escalating complex research questions to librarians.
+            </p>
+          </div>
+
+          <div class="project-footer">
+            <div class="project-metrics">
+              <div class="pm-item">
+                <strong>Hybrid AI</strong>
+                <span>ARCHITECTURE</span>
+              </div>
+              <div class="pm-item">
+                <strong>24/7</strong>
+                <span>TRIAGE LAYER</span>
+              </div>
+              <div class="pm-item">
+                <strong>PM Plan</strong>
+                <span>DELIVERABLE</span>
+              </div>
+            </div>
+            <a href="#contact" class="circle-arrow" aria-label="View Project">→</a>
+          </div>
+        </article>
+
+        <!-- 项目 02 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-cat">ACCESSIBILITY · UX PROTOTYPING</span>
+              <span class="project-idx">02</span>
+            </div>
+            <h3>Montreal Metro Wheelchair Navigation App</h3>
+            <p class="project-desc">
+              Designed an accessible smartwatch and mobile companion prototype in Figma providing real-time elevator status, step-free routing, and haptic alerts for wheelchair commuters in Montreal.
+            </p>
+          </div>
+
+          <div class="project-footer">
+            <div class="project-metrics">
+              <div class="pm-item">
+                <strong>Dual-Screen</strong>
+                <span>WATCH + MOBILE</span>
+              </div>
+              <div class="pm-item">
+                <strong>Figma</strong>
+                <span>AUTO-LAYOUT</span>
+              </div>
+              <div class="pm-item">
+                <strong>WCAG</strong>
+                <span>INCLUSIVE UX</span>
+              </div>
+            </div>
+            <a href="#contact" class="circle-arrow" aria-label="View Project">→</a>
+          </div>
+        </article>
+
+        <!-- 项目 03 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-cat">DIGITAL MARKETING · E-COMMERCE</span>
+              <span class="project-idx">03</span>
+            </div>
+            <h3>Web Accessibility in E-Commerce Checkout Flows</h3>
+            <p class="project-desc">
+              Published an analytical digital marketing study for HEC Montréal examining how WCAG accessibility compliance reduces cart abandonment and expands addressable customer segments.
+            </p>
+          </div>
+
+          <div class="project-footer">
+            <div class="project-metrics">
+              <div class="pm-item">
+                <strong>WCAG 2.2</strong>
+                <span>AUDIT</span>
+              </div>
+              <div class="pm-item">
+                <strong>HEC Blog</strong>
+                <span>PUBLISHED</span>
+              </div>
+              <div class="pm-item">
+                <strong>CRO</strong>
+                <span>CHECKOUT UX</span>
+              </div>
+            </div>
+            <a href="#contact" class="circle-arrow" aria-label="View Project">→</a>
+          </div>
+        </article>
+
+        <!-- 项目 04 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-cat">USER RESEARCH · COLLABORATION</span>
+              <span class="project-idx">04</span>
+            </div>
+            <h3>Collaborative Decision Burden in Shared Notion Workspaces</h3>
+            <p class="project-desc">
+              Conducted a qualitative UX research study investigating how graduate student teams negotiate taxonomy, permissions, and workspace customization under tight deadlines.
+            </p>
+          </div>
+
+          <div class="project-footer">
+            <div class="project-metrics">
+              <div class="pm-item">
+                <strong>Qualitative</strong>
+                <span>INTERVIEWS</span>
+              </div>
+              <div class="pm-item">
+                <strong>UCD</strong>
+                <span>FRAMEWORK</span>
+              </div>
+              <div class="pm-item">
+                <strong>IA</strong>
+                <span>TAXONOMY</span>
+              </div>
+            </div>
+            <a href="#contact" class="circle-arrow" aria-label="View Project">→</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. Skills & Strengths 3×2 能力矩阵 ==================== -->
+  <section id="skills">
+    <div class="container">
+      <div class="eyebrow">COMPETENCIES</div>
+      <h2 class="section-title">
+        Skills &amp; <span class="accent">Strengths</span>
+      </h2>
+
+      <div class="skills-grid">
+        <!-- 卡片 1：营销与品牌 -->
+        <div class="skill-card">
+          <h3>🎯 Marketing &amp; Brand</h3>
+          <div class="skill-tags">
+            <span class="pill-tag">Influencer / KOL Ops</span>
+            <span class="pill-tag">Brand Management</span>
+            <span class="pill-tag">Overseas Social Media</span>
+            <span class="pill-tag">Campaign Strategy</span>
+            <span class="pill-tag">Luxury Clienteling</span>
+            <span class="pill-tag">GEO / SEO</span>
+          </div>
+        </div>
+
+        <!-- 卡片 2：数据与商业分析 -->
+        <div class="skill-card">
+          <h3>📊 Data &amp; Analytics</h3>
+          <div class="skill-tags">
+            <span class="pill-tag">Business Analytics</span>
+            <span class="pill-tag">Altair AI Studio</span>
+            <span class="pill-tag">A/B Testing</span>
+            <span class="pill-tag">Decision Trees &amp; RF</span>
+            <span class="pill-tag">Google Sheets Regex</span>
+            <span class="pill-tag">User Research</span>
+          </div>
+        </div>
+
+        <!-- 卡片 3：设计与工具栈 -->
+        <div class="skill-card">
+          <h3>🛠️ Design &amp; Tools</h3>
+          <div class="skill-tags">
+            <span class="pill-tag">Figma Prototyping</span>
+            <span class="pill-tag">Canva Brand Kit</span>
+            <span class="pill-tag">Notion Architecture</span>
+            <span class="pill-tag">GIMP</span>
+            <span class="pill-tag">Audacity</span>
+            <span class="pill-tag">HTML / CSS</span>
+          </div>
+        </div>
+
+        <!-- 卡片 4：三语能力 -->
+        <div class="skill-card">
+          <h3>🌐 Languages</h3>
+          <div class="skill-tags">
+            <span class="pill-tag">Mandarin — Native</span>
+            <span class="pill-tag">English — Fluent</span>
+            <span class="pill-tag">French — Fluent</span>
+          </div>
+        </div>
+
+        <!-- 卡片 5：认证与大厂履历 -->
+        <div class="skill-card">
+          <h3>🏅 Credentials &amp; Leadership</h3>
+          <ul class="skill-list">
+            <li>TCPS 2: CORE 2022 Human Research Ethics Certification</li>
+            <li>Former VP, Chinese Students &amp; Scholars Association (UdeM)</li>
+            <li>Former Intern at Tencent &amp; ByteDance (HRBP &amp; Recruiting)</li>
+          </ul>
+        </div>
+
+        <!-- 卡片 6：个人兴趣与生活方式 -->
+        <div class="skill-card">
+          <h3>✨ Interests</h3>
+          <div class="skill-tags">
+            <span class="pill-tag">🎶 Vinyl LP Archiving</span>
+            <span class="pill-tag">🧘‍♀️ Reformer Pilates</span>
+            <span class="pill-tag">✈️ Global Travel</span>
+            <span class="pill-tag">🐾 Dog Mom (Tupper)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. Say Hello 联系方式与求职意向 ==================== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">
+        Say <span class="accent">Hello ✦</span>
+      </h2>
+
+      <div class="contact-grid">
+        <!-- 左侧联系方式大卡片（可在此修改你的邮箱与 LinkedIn 账号） -->
+        <div class="contact-card">
+          <h3>Looking to build something <em>meaningful</em> together?</h3>
+          <p class="contact-intro">
+            Whether you're looking for someone who bridges data analytics, user experience, and global brand growth — I'd love to hear from you.
+          </p>
+
+          <span class="drop-label">↓ click any row to copy</span>
+
+          <div class="contact-rows">
+            <div class="contact-row" onclick="copyText('cori.han@mail.mcgill.ca')">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-detail">
+                <small>Email</small>
+                <strong>cori.han@mail.mcgill.ca</strong>
+              </div>
+            </div>
+
+            <div class="contact-row" onclick="copyText('linkedin.com/in/cori-han')">
+              <div class="contact-icon">in</div>
+              <div class="contact-detail">
+                <small>LinkedIn</small>
+                <strong>linkedin.com/in/cori-han</strong>
+              </div>
+            </div>
+
+            <div class="contact-row" onclick="copyText('Montreal, QC · Open to Global Relocation')">
+              <div class="contact-icon">📍</div>
+              <div class="contact-detail">
+                <small>Base Location</small>
+                <strong>Montreal, Quebec, Canada</strong>
+              </div>
+            </div>
+          </div>
+
+          <a href="mailto:cori.han@mail.mcgill.ca" class="btn-burgundy">Say hello →</a>
+        </div>
+
+        <!-- 右侧双卡片：关注方向 + 个人小碎片 -->
+        <div class="right-stack">
+          <div class="contact-card">
+            <span class="mini-eyebrow">→ OPEN TO</span>
+            <ul class="open-list">
+              <li>Global Brand &amp; Influencer Marketing Roles</li>
+              <li>Product Marketing &amp; GTM Strategy</li>
+              <li>Business Analytics &amp; User Experience Research</li>
+              <li>Project Management &amp; Cross-Border Ops</li>
+            </ul>
+          </div>
+
+          <div class="contact-card">
+            <span class="mini-eyebrow">→ FUN FACTS</span>
+            <ul class="fun-list">
+              <li>🎓 Studying at McGill &amp; HEC Montréal · Based in Montreal</li>
+              <li>🌐 Switch seamlessly between Chinese, English &amp; French</li>
+              <li>🎶 Digitize &amp; restore 1960s vintage jazz vinyl records</li>
+              <li>🧘‍♀️ Reformer Pilates regular &amp; proud dog mom</li>
+            </ul>
+
+            <div class="open-callout">
+              <div class="open-callout-title">
+                <span class="status-dot"></span>
+                <span>Open to opportunities</span>
+              </div>
+              <p>
+                Actively exploring Marketing, Brand Growth, and PM roles in North America &amp; Asia. Let's connect!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 底部深色页脚 ==================== -->
+  <footer>
+    <div class="footer-brand">Cori Han ✦</div>
+    <div class="footer-sub">Marketing · Analytics · Information · Montreal</div>
+  </footer>
+
+  <!-- 复制成功提示浮窗 -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    // 点击联系方式行时，自动复制到剪贴板并弹出右下角提示
+    function copyText(value) {
+      navigator.clipboard.writeText(value).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = `Copied: ${value}`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+  </script>
+</body>
+</html>
