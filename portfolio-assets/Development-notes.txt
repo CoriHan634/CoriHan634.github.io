@@ -16,8 +16,10 @@ Email 会打开邮件应用，站外链接在新标签页打开。
 项目和技能怎么切换
 五个作品分成四组，Library 和 Notion 两篇 paper 放在最后一组。
 外层是 Bootstrap Carousel，点项目名称切换，不自动播放。
+桌面卡片等高，手机按内容展开；文章截图按原比例显示，链接紧跟图片。
 Data Mining 的 Skills、Tools、Project Visuals 用 Tabs；Tools 里是 HTML 表格。
 报告只保留 HTML 阅读版，另有 HTML 演示稿。
+演示稿只让当前页被读屏和键盘访问，切页会播报页码；按钮上的空格仍然是按按钮。
 图片用 CSS scroll-snap 横滑，也能点短线或用方向键切换。
 Skills 有六类，电脑上分类在左、内容在右，手机上按钮放上方两列。
 

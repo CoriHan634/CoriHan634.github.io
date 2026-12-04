@@ -422,14 +422,34 @@
     }
     .arrow { display: none; }
   }
+
+  /* 完整页码只给读屏读，底栏仍显示原来的简短页码。 */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* 系统选了减少动态时，直接切页和显示图表。 */
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .bar-fill, .progress-fill { transition: none; }
+  }
 </style>
 </head>
 <body>
 <div class="deck" id="deck">
 
-  <div class="slide active" data-slide="0">
+  <div class="slide active" data-slide="0" role="group" aria-roledescription="slide"
+       aria-label="1 of 12: Predicting Mobile UI Design Quality with UICrit Dataset"
+       data-title="Predicting Mobile UI Design Quality with UICrit Dataset" aria-hidden="false">
     <p class="subtitle">INFS 630 — Data Mining</p>
-    <h1>Predicting Mobile UI Design Quality<br>with UICrit Dataset</h1>
+    <h1 tabindex="-1">Predicting Mobile UI Design Quality<br>with UICrit Dataset</h1>
     <h3 style="color:var(--muted); font-weight:400; margin-top:0.4em; max-width: 900px;">Binary classification of mobile UI quality using expert ratings in Altair AI Studio</h3>
     <div class="divider"></div>
     <div class="title-meta">
@@ -441,8 +461,10 @@
     </div>
   </div>
 
-  <div class="slide" data-slide="1">
-    <h2>Why This Problem Matters</h2>
+  <div class="slide" data-slide="1" role="group" aria-roledescription="slide"
+       aria-label="2 of 12: Why This Problem Matters"
+       data-title="Why This Problem Matters" aria-hidden="true" inert>
+    <h2 tabindex="-1">Why This Problem Matters</h2>
     <div class="divider"></div>
     <div class="two-col" style="margin-top:1.4em; align-items:center;">
       <div>
@@ -460,8 +482,10 @@
     <div class="emphasis-bar">This project supports expert evaluation. It does not try to replace it.</div>
   </div>
 
-  <div class="slide" data-slide="2">
-    <h2>Task Definition / Research Question</h2>
+  <div class="slide" data-slide="2" role="group" aria-roledescription="slide"
+       aria-label="3 of 12: Task Definition / Research Question"
+       data-title="Task Definition / Research Question" aria-hidden="true" inert>
+    <h2 tabindex="-1">Task Definition / Research Question</h2>
     <div class="divider"></div>
     <div class="three-col" style="margin-top:1.3em;">
       <div class="card">
@@ -498,8 +522,10 @@
     </div>
   </div>
 
-  <div class="slide" data-slide="3">
-    <h2>Dataset + Preprocessing</h2>
+  <div class="slide" data-slide="3" role="group" aria-roledescription="slide"
+       aria-label="4 of 12: Dataset + Preprocessing"
+       data-title="Dataset + Preprocessing" aria-hidden="true" inert>
+    <h2 tabindex="-1">Dataset + Preprocessing</h2>
     <div class="divider"></div>
     <div class="stat-grid">
       <div class="stat">
@@ -544,8 +570,10 @@
   </div>
 
   
-  <div class="slide" data-slide="4">
-    <h2>Workflow in Altair AI Studio</h2>
+  <div class="slide" data-slide="4" role="group" aria-roledescription="slide"
+       aria-label="5 of 12: Workflow in Altair AI Studio"
+       data-title="Workflow in Altair AI Studio" aria-hidden="true" inert>
+    <h2 tabindex="-1">Workflow in Altair AI Studio</h2>
     <div class="divider"></div>
     <div class="process">
       <div class="step"><strong>1. Read CSV</strong><br><span class="small">import cleaned screen-level data</span></div>
@@ -595,8 +623,10 @@
     <div class="emphasis-bar">In short: one cleaned dataset, one label, one shared validation process, then compare the models on the same folds.</div>
   </div>
 
-<div class="slide" data-slide="5">
-    <h2>Exploratory Findings</h2>
+<div class="slide" data-slide="5" role="group" aria-roledescription="slide"
+       aria-label="6 of 12: Exploratory Findings"
+       data-title="Exploratory Findings" aria-hidden="true" inert>
+    <h2 tabindex="-1">Exploratory Findings</h2>
     <div class="divider"></div>
     <div class="two-col">
       <div class="card">
@@ -629,8 +659,10 @@
     </div>
   </div>
 
-  <div class="slide" data-slide="6">
-    <h2>Final Model Settings</h2>
+  <div class="slide" data-slide="6" role="group" aria-roledescription="slide"
+       aria-label="7 of 12: Final Model Settings"
+       data-title="Final Model Settings" aria-hidden="true" inert>
+    <h2 tabindex="-1">Final Model Settings</h2>
     <div class="divider"></div>
     <div class="two-col" style="margin-top:1em;">
       <div class="card">
@@ -660,8 +692,10 @@
   </div>
 
   
-  <div class="slide" data-slide="7">
-    <h2>Decision Tree Output</h2>
+  <div class="slide" data-slide="7" role="group" aria-roledescription="slide"
+       aria-label="8 of 12: Decision Tree Output"
+       data-title="Decision Tree Output" aria-hidden="true" inert>
+    <h2 tabindex="-1">Decision Tree Output</h2>
     <div class="divider"></div>
     <div class="two-col" style="margin-top:1em;">
       <div class="card">
@@ -695,8 +729,10 @@
     <div class="emphasis-bar">EDA and model output are consistent: Aesthetics looked strongest before training, and it stayed strongest after fitting the tree.</div>
   </div>
 
-<div class="slide" data-slide="8">
-    <h2>Random Forest Importance</h2>
+<div class="slide" data-slide="8" role="group" aria-roledescription="slide"
+       aria-label="9 of 12: Random Forest Importance"
+       data-title="Random Forest Importance" aria-hidden="true" inert>
+    <h2 tabindex="-1">Random Forest Importance</h2>
     <div class="divider"></div>
     <div class="two-col">
       <div class="card">
@@ -721,8 +757,10 @@
   </div>
 
   
-  <div class="slide" data-slide="9">
-    <h2>Results Summary</h2>
+  <div class="slide" data-slide="9" role="group" aria-roledescription="slide"
+       aria-label="10 of 12: Results Summary"
+       data-title="Results Summary" aria-hidden="true" inert>
+    <h2 tabindex="-1">Results Summary</h2>
     <div class="divider"></div>
     <div class="result-hero">
       <div class="result-box">
@@ -760,8 +798,10 @@
     <div class="emphasis-bar">Main message: the task is learnable from the four structured ratings, but extra model complexity adds very little practical benefit.</div>
   </div>
 
-<div class="slide" data-slide="10">
-    <h2>Discussion + Limitations</h2>
+<div class="slide" data-slide="10" role="group" aria-roledescription="slide"
+       aria-label="11 of 12: Discussion + Limitations"
+       data-title="Discussion + Limitations" aria-hidden="true" inert>
+    <h2 tabindex="-1">Discussion + Limitations</h2>
     <div class="divider"></div>
     <div class="two-col">
       <div class="card">
@@ -784,8 +824,10 @@
     </div>
   </div>
 
-  <div class="slide" data-slide="11">
-    <h2>Conclusion + What Classmates Can Learn + Q&amp;A</h2>
+  <div class="slide" data-slide="11" role="group" aria-roledescription="slide"
+       aria-label="12 of 12: Conclusion + What Classmates Can Learn + Q&amp;A"
+       data-title="Conclusion + What Classmates Can Learn + Q&amp;A" aria-hidden="true" inert>
+    <h2 tabindex="-1">Conclusion + What Classmates Can Learn + Q&amp;A</h2>
     <div class="divider"></div>
     <div class="mini-grid" style="margin-top:0.8em;">
       <div class="card">
@@ -820,9 +862,12 @@
     <button class="btn" id="nextBtn" onclick="navigate(1)">Next →</button>
     <span class="key-hint">Arrow keys · Space · Click</span>
   </div>
-  <span class="page-num" id="pageNum"></span>
+  <span class="page-num" id="pageNum" role="status" aria-live="polite" aria-atomic="true">
+    <span id="pageNumVisual" aria-hidden="true">1 / 12</span>
+    <span class="sr-only" id="pageNumAnnouncement">Slide 1 of 12: Predicting Mobile UI Design Quality with UICrit Dataset</span>
+  </span>
   <div class="nav-btns">
-    <button class="btn" id="themeBtn" onclick="toggleTheme()">☀</button>
+    <button class="btn" id="themeBtn" onclick="toggleTheme()" aria-label="Switch to light theme">☀</button>
     <button class="btn" id="fsBtn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
   </div>
 </div>
@@ -844,28 +889,52 @@ function toggleTheme() {
 
 function updateThemeIcon() {
   const btn = document.getElementById('themeBtn');
-  if (btn) btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '☽';
+  if (!btn) return;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  btn.textContent = isDark ? '☀' : '☽';
+  btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
 }
 
 const slides = document.querySelectorAll('.slide');
 const total = slides.length;
 let current = 0;
+let exitTimer;
+
+function setSlideAccessibility(slide, isCurrent) {
+  slide.inert = !isCurrent;
+  slide.setAttribute('aria-hidden', String(!isCurrent));
+}
 
 function goTo(idx) {
-  if (idx < 0 || idx >= total) return;
+  if (idx < 0 || idx >= total || idx === current) return;
   const prev = slides[current];
+  const focusWasInside = prev.contains(document.activeElement);
+
+  // 快速来回翻页时，先清掉上次退出动画留下的状态。
+  clearTimeout(exitTimer);
+  slides.forEach((slide) => slide.classList.remove('exit-left'));
   prev.classList.remove('active');
   prev.classList.add('exit-left');
-  setTimeout(() => prev.classList.remove('exit-left'), 350);
   current = idx;
-  slides[current].classList.add('active');
+  const next = slides[current];
+  next.classList.add('active');
+
+  // 先开放新页并移走旧页焦点，再把旧页交给 inert 隐藏。
+  setSlideAccessibility(next, true);
+  if (focusWasInside) {
+    next.querySelector('h1, h2').focus({ preventScroll: true });
+  }
+  setSlideAccessibility(prev, false);
   updateUI();
+  exitTimer = setTimeout(() => prev.classList.remove('exit-left'), 350);
 }
 
 function navigate(dir) { goTo(current + dir); }
 
 function updateUI() {
-  document.getElementById('pageNum').textContent = `${current + 1} / ${total}`;
+  document.getElementById('pageNumVisual').textContent = `${current + 1} / ${total}`;
+  document.getElementById('pageNumAnnouncement').textContent =
+    `Slide ${current + 1} of ${total}: ${slides[current].dataset.title}`;
   document.getElementById('progressFill').style.width = `${((current + 1) / total) * 100}%`;
   document.getElementById('prevBtn').disabled = current === 0;
   document.getElementById('nextBtn').disabled = current === total - 1;
@@ -877,6 +946,13 @@ function toggleFullscreen() {
 }
 
 document.addEventListener('keydown', (e) => {
+  // 按钮、链接和输入框保留自己的按键，空格和 Enter 不另写一套。
+  const target = e.target;
+  if (target instanceof Element && (
+    target.isContentEditable ||
+    target.closest('button, a, input, textarea, select, summary, [role="button"], [role="link"]')
+  )) return;
+  if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); navigate(1); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); navigate(-1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); goTo(0); }

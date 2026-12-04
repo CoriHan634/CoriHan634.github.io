@@ -966,7 +966,7 @@ h2 {
   transition: transform 0.45s ease;
 }
 
-/* 同一屏幕宽度下，四个项目保持一样高。 */
+/* 桌面上四个项目保持一样高。 */
 .project-banner {
   border: 1px solid #d4d8cd;
   border-radius: 3px;
@@ -991,9 +991,8 @@ h2 {
 .project-banner h3 {
   line-height: 1.12;
   letter-spacing: -0.045em;
-  margin: 0 0 18px;
+  margin: 0 0 12px;
   font-size: clamp(28px, 2.9vw, 40px);
-  margin-bottom: 12px;
 }
 
 .project-banner h3:focus {
@@ -1670,7 +1669,6 @@ h2 {
 
 @media (max-width: 575.98px) {
   .project-banner {
-    height: 1380px;
     padding: 24px 18px;
   }
 
@@ -1733,15 +1731,42 @@ h2 {
   }
 }
 
-@media (min-width: 360px) and (max-width: 389.98px) {
+/* 手机上按内容展开，文章截图下面直接接链接。 */
+@media (max-width: 767.98px) {
   .project-banner {
-    height: 1500px;
+    height: auto;
   }
-}
 
-@media (max-width: 359.98px) {
-  .project-banner {
-    height: 1660px;
+  .project-tab-content,
+  .project-banner > .swipe-gallery,
+  .project-banner > .checkout-figure,
+  .paper-pair {
+    flex: 0 0 auto;
+  }
+
+  .project-tab-content .tab-pane,
+  .applied-skills,
+  .swipe-gallery {
+    height: auto;
+  }
+
+  .applied-skills,
+  .paper-pair {
+    grid-template-rows: none;
+  }
+
+  .project-banner > .checkout-figure {
+    display: block;
+  }
+
+  .checkout-figure img {
+    height: auto;
+  }
+
+  /* 横滑图库留一个适合看图的窗口，不再撑满整张卡片。 */
+  .gallery-track {
+    flex: 0 0 auto;
+    height: clamp(360px, 100vw, 460px);
   }
 }
 
@@ -1760,6 +1785,7 @@ h2 {
 
   .gallery-track {
     display: block;
+    height: auto;
     overflow: visible;
   }
 
