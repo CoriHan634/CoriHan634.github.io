@@ -1,3 +1,0 @@
-这是将主按钮改为 View Projects 并增加两个站外箭头之前的完整第三版。
-可直接打开本目录 Cori-portfolio-v3.html 对比。
-恢复时将同名 HTML 和 cori-portfolio-v3 文件夹复制回 Final project；覆盖前可另存当前版本。

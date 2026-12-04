@@ -1,8 +1,0 @@
-这是精简箭头之前的完整第三版备份。
-
-预览：直接打开本目录中的 Cori-portfolio-v3.html；它使用同目录中的完整资源副本。
-
-恢复：将本目录中的 Cori-portfolio-v3.html 和 cori-portfolio-v3 文件夹复制回 Final project，覆盖同名文件。覆盖前可再保留一份当前版本。
-不要把 Backups 文件夹整体覆盖回去。也可以直接让助手从此备份恢复。
-
-SHA256-manifest.json 记录原始文件校验值；备份已逐一比对。

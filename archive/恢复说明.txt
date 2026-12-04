@@ -1,7 +1,0 @@
-2026-12-03 整理说明
-
-当前正式入口为仓库根目录 index.html，与 portfolio-assets 文件夹同级。
-archive 保存整理前所有文件和目录，内部相对位置保持原样。
-如需恢复：先把当前根目录 index.html 和 portfolio-assets 移到另一备份目录，再把 archive 内原有的 Assets、Class-Exercises、Final_Project、README.md、index.html 和 .DS_Store 移回仓库根目录。
-.git 是版本管理数据，未移动。
-根目录新版尚未提交或推送。

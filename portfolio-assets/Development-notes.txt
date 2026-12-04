@@ -1,68 +1,42 @@
 Cori Han | Portfolio 开发说明
-入口：../Cori Han | Portfolio.html；独立资源：portfolio-assets/。
-本文件为保留的第三版；旧版本及历史备份集中存放于 ../Previous versions/。
-本版沿用课堂 Bootstrap 5.3.9、本地字体、原始截图与既有个人内容，不需要构建。
 
-项目区
+文件结构
+入口为仓库根目录 index.html；所有当前资源在同级 portfolio-assets/。
+浏览器标签页标题为 Cori Han | Portfolio。
+旧版、课堂练习和个人简历已移至网站仓库之外，保存在独立的本地备份目录。
+使用课堂 Bootstrap 5.3.9、本地字体和原始作品截图，无须构建工具。
+
+页面结构与课堂知识
+六个一级区块：About、Education、Experience、Projects、Skills、Contact。
+使用语义化 header、nav、main、section、article、footer，以及标题、段落、列表、图片和表格。
+Bootstrap 网格负责不同屏幕的列宽；导航折叠、项目轮播和标签页沿用 Bootstrap 组件。
+首页 View Projects 跳转 #projects，Contact Me 跳转 #contact；页脚提供回到顶部入口。
+工作经历使用按年份排列的横向卡片，Logo 放在右侧；手机自动调整为纵向布局。
+
+项目与技能交互
 五个作品归入四组：Data Mining、UX/UI Design、E-commerce Accessibility、Service & Collaboration。
-最后一组包含 Library 与 Notion 两张书面成果卡片。外层仍为手动 Bootstrap Carousel。
-项目名称使用 Bootstrap pagination 的外观，并通过 data-bs-slide-to 指向轮播项目；它不是服务端分页。
-四个名称按钮与触摸滑动可切换项目；移除重复的左右方向按钮，不自动播放。
-项目按钮仅显示名称；选中状态与隐藏的读屏播报在切换后同步。
-外层关闭左右键快捷切换，避免与内层 Bootstrap Tabs 的方向键冲突。
-UI Quality 保留 Skills / Tools / Project Visuals；Tools 使用真实 HTML 表格。
-MoveSafe 与数据图表均使用原生 CSS 横向滚动与 scroll-snap；不是嵌套 Bootstrap Carousel。
-图片可用触控板或触屏横滑，底部仅保留灰色短线指示器，也支持键盘与点击。
-在图库区域隔离触摸事件，防止滑图片时误切外层项目。
-同一屏幕宽度下统一外层高度；宽屏以原 Skills 约 695px 为参考，使用 700px。
-较窄屏幕使用对应的统一高度，保留字体大小。图片完整显示，不裁切；原图可新标签页打开。
-没有脚本时隐藏切换控件，所有项目与标签内容直接显示。
+最后一组并列呈现 Library 与 Notion 两篇书面成果，不制作尚未提供的下载链接。
+外层手动 Carousel 不自动播放；四个项目名称按钮使用 pagination 外观直接选择内容。
+Data Mining 的 Skills、Tools、Project Visuals 使用标签页；Tools 使用带标题和表头范围的 HTML 表格。
+两组图库使用原生横向滚动与 CSS scroll-snap，支持触控板、触摸、短线按钮与图库容器方向键。
+图库中的图片链接保留独立焦点，避免滚动后打开错误图片；当前图片同时通过短线颜色和粗细表示。
+Skills 使用六类标签页，桌面左右分栏，手机上方两列分类、下方内容。
 
-教育背景
-删除三所学校的行内序号及占位列，学校、课程和年份直接排列。
-保留区块标题的整体章节编号及每所学校三门精选课程。
+阅读与可访问性
+页面文字最低 16px；首页领域标签和滚动提示 18px，向下箭头 24px。
+提供 Skip to content、可见键盘焦点、清晰标题顺序、描述性链接与新标签页提示。
+所有图片具有 alt；AirBrush 图标旁已有同名文字，因此使用空 alt 避免重复朗读。
+图表和作品截图提供文字描述；网页标题和普通正文使用真实 HTML 文字。
+导航、标签页和图库切换同步相应 aria 状态，手机菜单关闭后将焦点移到目标区块。
+系统要求减少动态效果时取消动画和平滑滚动；关闭脚本或打印时展开主要项目和技能内容。
+自定义源代码按功能分块，使用中文注释和统一缩进；第三方 Bootstrap 文件保留原样。
 
-技能与优势
-保留原有六类内容，以 Bootstrap Tabs 替代同时展开的六张卡片。
-桌面左侧分类、右侧内容；小屏幕分类两列三行、内容置下方。
-默认显示 Marketing，选中分类使用深色文字和细线；右侧有轻微淡入效果。
-每个标签与面板使用对应的 aria-controls / aria-labelledby，支持键盘切换。
-无脚本或打印时直接显示全部技能，减少动态效果偏好仍然生效。
+公开信息与素材
+Contact 保留 Email、LinkedIn、GitHub 三项，不公开提供个人简历下载。
+Email 使用 mailto；站外链接使用新标签页及 noopener noreferrer。
+界面和作品阅读内容使用英文，自定义注释和本开发说明使用中文。
+原始数据图来源记录在 images/uicrit/figure-sources.json，不自行修改研究结果或新增未经核实的指标。
+本轮检查与修改仅在本地完成，未提交或推送代码。
 
-工作经历
-纵向卡片按时间倒序排列；日期只显示加粗年份，不显示灰色月份或重复日期。桌面年份、正文、公司标志三列，窄屏自动调整。
-Walk With Web 为 Jan–Apr 2027 尚未开展的项目；页面简洁显示 2027 和 Upcoming Project。
-
-导航
-移除顶部重复的 Let’s talk 邮件按钮；六个一级导航使用 Bootstrap ms-auto 整体靠右。
-手机端继续使用折叠菜单。
-
-按钮与链接
-首页主按钮 View Projects 跳转到 #projects，与 sitemap 对应；Contact Me 跳转到 #contact，两者均不加箭头。
-普通文字链接使用细下划线，悬停或键盘聚焦时轻微延伸并改变颜色。
-所有站外链接继续在新标签页打开，辅助阅读说明保留。
-仅 Contact 中的 LinkedIn 与 GitHub 使用小号静态 ↗；普通项目文字链接仍使用细下划线。
-View Report 增加可见 PDF 标记，下载简历使用静态下载图标。
-Contact 邮件链接使用静态信封图标；图标对读屏隐藏，文字提供完整名称。
-Scroll to Explore 与 Back to Top 保留上下箭头；图库仍保留短线指示器。
-改动前完整备份存放于 Previous versions/Backups；具体路径见本次交付说明及备份内的恢复说明。
-
-联系入口
-Email 使用 mailto；LinkedIn 和 GitHub 使用新标签页；简历使用本地 PDF 与 download。
-GitHub 个人主页由仓库 origin 地址确认：https://github.com/CoriHan634。
-第一版和第二版只增加 GitHub 联系入口及四项响应式样式，项目布局保持原样。
-
-素材与内容
-三张数据图直接来自用户报告，未重绘、未改写数据；来源在 images/uicrit/figure-sources.json。
-报告与 HTML 演示稿原样保存在 documents/。
-不另写存在歧义的模型指标；K-means 与异常检测只列为一般课程技能。
-Library 与 Notion 当前没有可分享文档，因此仅显示真实交付形式，不制作空链接。
-访客界面使用英文，自定义注释与开发说明使用中文。
-遵循 prefers-reduced-motion，保留键盘焦点和语义化标题、列表、表格。
-本地版本不部署。
-
-
-2026-12-03：根目录入口和字号整理
-最终页面统一使用根目录 index.html，标签页名称仍为 Cori Han | Portfolio。
-当前资源在同级 portfolio-assets；原有文件完整归档在 archive。
-首页底部领域标签和滚动提示为 18px，向下箭头为 24px；页面正文、导航、标签和图注最低 16px。
+报告提供独立 HTML 阅读版，包含完整正文、章节目录、图表文字说明、表头数据表、参考文献与源码附录；原 PDF 作为另一个阅读选项保留。
+原文内部有少量数值/算法标注差异，阅读版用编辑说明指出，未自行更改研究数据。

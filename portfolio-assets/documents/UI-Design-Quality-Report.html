@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Full reading edition of the UICrit UI design quality report, including methods, results, limitations, references, accessible data tables and Python appendices."
+    />
+    <title>Predicting Mobile UI Design Quality with UICrit Dataset | Full Report</title>
+    <style>
+      /* 独立阅读样式：正文至少 16px，保留浏览器缩放及较大的用户默认字号。 */
+      :root {
+        color-scheme: light;
+      }
+      html {
+        font-size: max(16px, 100%);
+        scroll-padding-top: 1rem;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f7f2;
+        color: #20211f;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+      .reading-width {
+        width: min(72ch, 100%);
+        margin-inline: auto;
+        padding: 2rem 1.25rem;
+      }
+      header {
+        border-bottom: 1px solid #b7bdb1;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        line-height: 1.18;
+        margin: 1rem 0;
+      }
+      h2 {
+        font-size: 1.7rem;
+        line-height: 1.3;
+        margin: 0 0 1.25rem;
+      }
+      h3 {
+        font-size: 1.3rem;
+        line-height: 1.4;
+        margin: 2rem 0 1rem;
+      }
+      h4 {
+        font-size: 1.1rem;
+        line-height: 1.5;
+        margin: 1.75rem 0 0.75rem;
+      }
+      p {
+        margin: 0 0 1.25rem;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: #6e3541;
+        text-underline-offset: 0.2em;
+      }
+      a:hover {
+        text-decoration-thickness: 0.13em;
+      }
+      a:focus-visible,
+      [tabindex="0"]:focus-visible {
+        outline: 3px solid #93505d;
+        outline-offset: 4px;
+      }
+      .skip-link {
+        position: absolute;
+        top: 0.5rem;
+        left: 0.5rem;
+        transform: translateY(-180%);
+        background: white;
+        padding: 0.75rem;
+      }
+      .skip-link:focus {
+        transform: none;
+      }
+      .document-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .authors {
+        font-weight: 600;
+      }
+      .report-meta {
+        color: #4d5149;
+      }
+      .edition-note,
+      .editor-note {
+        background: #e8ece2;
+        padding: 1.25rem;
+        border-left: 3px solid #93505d;
+      }
+      .edition-note p:last-child,
+      .editor-note p:last-child {
+        margin-bottom: 0;
+      }
+      nav {
+        margin-bottom: 3rem;
+      }
+      nav ul {
+        padding-left: 1.5rem;
+      }
+      nav li {
+        margin-bottom: 0.5rem;
+      }
+      section {
+        margin: 0 0 3.5rem;
+      }
+      figure {
+        margin: 2rem 0;
+        padding: 1.25rem;
+        border: 1px solid #b7bdb1;
+        background: white;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 1.25rem;
+      }
+      figcaption {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .figure-description p {
+        margin-bottom: 1rem;
+      }
+      .figure-description p:last-child {
+        margin-bottom: 0;
+      }
+      /* 表格与代码各自横向滚动，窄屏不会让整页被长行撑宽。 */
+      .table-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+        margin: 1.5rem 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      caption {
+        caption-side: top;
+        text-align: left;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      th,
+      td {
+        padding: 0.75rem;
+        border: 1px solid #9fa896;
+        vertical-align: top;
+        text-align: left;
+        min-width: 7ch;
+      }
+      thead th {
+        background: #e3e8dd;
+      }
+      tbody th {
+        font-weight: 600;
+      }
+      .references {
+        padding-left: 1.5rem;
+      }
+      .references li {
+        margin-bottom: 1.25rem;
+        overflow-wrap: anywhere;
+      }
+      pre {
+        max-width: 100%;
+        overflow: auto;
+        padding: 1.25rem;
+        background: #edf0e8;
+        border: 1px solid #b7bdb1;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 1em;
+      }
+      footer {
+        border-top: 1px solid #b7bdb1;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      @media (max-width: 480px) {
+        .reading-width {
+          padding: 1.5rem 1rem;
+        }
+        figure {
+          padding: 1rem;
+        }
+        th,
+        td {
+          padding: 0.6rem;
+        }
+      }
+      /* 打印展开代码及表格，保留全部章节，不隐藏报告内容。 */
+      @media print {
+        body {
+          background: white;
+          color: black;
+        }
+        .reading-width {
+          width: 100%;
+          max-width: none;
+          padding: 0;
+        }
+        .skip-link,
+        .document-links,
+        .back-to-top {
+          display: none;
+        }
+        header {
+          margin-bottom: 2rem;
+        }
+        h2,
+        h3,
+        h4,
+        figcaption,
+        caption {
+          break-after: avoid;
+        }
+        .table-scroll,
+        pre {
+          overflow: visible;
+        }
+        pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+        }
+        table {
+          table-layout: fixed;
+        }
+        th,
+        td {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+        tr {
+          break-inside: avoid;
+        }
+        thead {
+          display: table-header-group;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#report">Skip to the report</a>
+    <!-- 页头只保留作者姓名，不复制原 PDF 封面的私人邮箱。 -->
+    <header id="top">
+      <div class="reading-width">
+        <div class="document-links">
+          <a href="../../index.html#project-uicrit">Back to the UI Quality project</a>
+          <a href="./UI-Design-Quality-Report.pdf" target="_blank" rel="noopener noreferrer"
+            >Open original report (PDF)<span class="sr-only"> (opens in a new tab)</span></a
+          >
+        </div>
+        <h1>Predicting Mobile UI Design Quality with UICrit Dataset</h1>
+        <p class="authors">Cori Ruijie Han · Gainshin Hsiao</p>
+        <p class="report-meta">
+          Data Mining (INFS 630)<br />Professor Steven Ding<br />Tuesday, April 21, 2026 · McGill University
+        </p>
+        <div class="edition-note">
+          <p>
+            This full reading edition includes the original report’s arguments, results, limitations,
+            references, and four Python code appendices. It uses reflowable text, structured tables, and text
+            descriptions of every numbered figure. Figures and tables retain their original numbers.
+          </p>
+          <p>
+            Editorial notes identify inconsistencies already present in the source PDF. Reported results and
+            source code have not been silently corrected or independently rerun.
+          </p>
+        </div>
+      </div>
+    </header>
+    <main id="report" class="reading-width" tabindex="-1">
+      <nav aria-labelledby="contents">
+        <h2 id="contents">Contents</h2>
+        <ul>
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#proposed-method">Proposed Method</a></li>
+          <li><a href="#results">Experimental Results and Discussion</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#references">References</a></li>
+          <li><a href="#appendix-a">Appendix A: Tables and Figures</a></li>
+          <li><a href="#appendix-b">Appendix B: Python Code</a></li>
+        </ul>
+      </nav>
+      <!-- 正文、文献与附录均由原始报告转写；新增说明明确标为编辑注。 -->
+      <section aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+
+        <p>
+          This project investigates the automated evaluation of mobile user interface (UI) design quality
+          using supervised classification. The UICrit dataset contains expert ratings for approximately 1,000
+          unique screens from the RICO corpus, we implemented Decision Tree and Random Forest models in Altair
+          AI Studio (Duan et al., 2024). After addressing class imbalance (74.1% High, 25.9% Low), our models
+          achieved a predictive accuracy of up to 97.7%. Analysis confirmed that Aesthetics is the primary
+          driver of design quality. The results show that although high-quality designs can be predicted based
+          on numerical scores, it is still challenging to identify low-quality designs due to expert
+          subjectivity and data set deviation.
+        </p>
+      </section>
+
+      <section aria-labelledby="introduction">
+        <h2 id="introduction">Introduction</h2>
+
+        <p>
+          In the internet ecosystem, user interface (UI) design is no longer just about visual aesthetics, it
+          is now the core factors that determine a product&#x27;s commercial value, user retention rate, and
+          interaction efficiency (Andrew &amp; Tigwell, 2025). The surge in user interface designs generated
+          by artificial intelligence has created a new bottleneck in evaluation. With its high cost and long
+          feedback cycle, it is a challenge to adapt to the rapid iteration needs of the development
+          environment. Therefore, the field of human-computer interaction (HCI) is shifting from &quot;manual
+          evaluation&quot; to &quot;automated data-driven evaluation&quot;.
+        </p>
+
+        <p>
+          UICrit dataset, a publicly available collection of expert annotations for mobile UI screens drawn
+          from the RICO corpus. This project uses the UICrit data set to focus on four structured rating
+          attributes: Aesthetics, Usability, Learnability and Efficiency, and explore whether the signals
+          generated by these experts can be used as a reliable indicator for overall design quality. In other
+          words, designers may generate multiple variants for the same task, such as multiple login pages.
+          Having experts review every version in depth may take considerable time, but if structured quality
+          ratings can be mapped to a binary High/Low quality label, the first screening stage could be
+          partially automated. In this sense, this project is not intended to replace expert evaluation, but
+          to assist expert evaluation by identifying interfaces that require more careful review.
+        </p>
+
+        <p>
+          Methodologically, this problem is well-suited to supervised classification. The target variable is
+          categorical, the prediction variable is a structured numerical attribute, and the practical goal is
+          to learn a model that can generalize to unseen UI screens. Therefore, we compared two classification
+          models in AI Studio: a Decision Tree and a Random Forest. The Decision Tree is particularly valuable
+          because it produces human-readable rules that align closely with course concepts such as gain ratio,
+          information gain, and pruning. The Random Forest provides a stronger ensemble benchmark through
+          bagging and variance reduction. This combination allows us to examine not only the predictive
+          performance, but also the interpretability, which is as important as the classification itself, to
+          understand the reason why screens are classified as high quality or low quality in the
+          design-related environment.
+        </p>
+
+        <p>
+          However, this task also has many challenges. After de-duplication by screen identifier, the
+          modelling dataset contains about 1,000 unique UI screens, but the class distribution is
+          unbalanced:74.1% of screens are rated &quot;High,&quot; making it harder to train models to catch
+          the critical &quot;Low&quot; quality outliers. In addition, the four rating attributes are
+          multicollinearity: especially Aesthetics and Usability are highly correlated (r≈0.78), requiring
+          robust ensemble methods. The labels themselves are also created from expert annotations, so they
+          reflect human subjectivity, rather than objective real value (Perrig et al., 2023). Finally, the
+          current formal model relies only on the four numeric rating attributes, even though the dataset also
+          contains many textual critiques that may carry additional predictive signal.
+        </p>
+
+        <p>
+          Against this background, this study makes three contributions: it formulates mobile UI quality
+          prediction as a binary classification problem, compares an interpretable tree-based model with a
+          stronger ensemble benchmark, and examines which structured rating dimensions appear most informative
+          for design-quality screening.
+        </p>
+      </section>
+
+      <section aria-labelledby="proposed-method">
+        <h2 id="proposed-method">Proposed Method</h2>
+
+        <h3 id="dataset-scope">Dataset and Modelling Scope</h3>
+
+        <p>
+          The primary dataset used in this project is a pre-processed version of the publicly available UICrit
+          dataset (Duan et al., 2024), distributed as DataSet_UICrit_comment_analysis.csv. In its raw form,
+          the file contains 11,426 rows, where each row represents one expert critique comment linked to a
+          specific mobile UI screen.
+        </p>
+
+        <p>
+          Because the same screen may receive multiple critique comments, the original file is best understood
+          as a comment-level dataset rather than a screen-level modelling table. In this study, we convert the
+          data set into a screen-level classification dataset by keeping a record for each unique screen
+          identifier. This produced a final modelling set of 1,000 unique UI screens.
+        </p>
+
+        <p>
+          The current formal modelling scope is intentionally narrow. Each screen is represented by four
+          structured numeric predictor variables: aesthetics_rating, usability_rating, learnability_rating,
+          and efficiency_rating. The target variable is design_quality_label, a binominal class label with two
+          values, High and Low. Although the source dataset also includes rich textual critiques
+          (comment_text) and categorical issue tags (issue_category), these features were not utilized as
+          formal predictors in the current modelling phase to maintain the model&#x27;s focus on quantitative
+          rating metrics (Table 1).
+        </p>
+
+        <h3 id="preprocessing">Data Cleaning and Preprocessing</h3>
+
+        <p>
+          Several preprocessing steps were applied before modelling. First, the dataset was deduplicated based
+          on the rico_id attribute, ensuring that each UI screen appeared only once in the final analysis
+          table. This step was necessary to eliminate redundancy, thereby condensing the observation volume
+          from 11,426 critique records to 1,000 unique UI screen observations (Figure 1).
+        </p>
+
+        <p>
+          Second, missing values were identified in the learnability_rating column, which represent less than
+          0.03% of the data. These values were imputed with the column median prior to modelling. The approach
+          was selected as it is statistically robust to skewed numeric distributions and maintains the
+          integrity of the original expert assessments without introducing artificial variance.
+        </p>
+
+        <p>
+          Third, feature selection was performed to isolate quantitative predictors from administrative
+          metadata. Non-predictive columns, including unique identifiers (rico_id, comment_id), the data
+          source, and unstructured text fields (comment_text, issue_category), were removed. This ensured that
+          the classification models remained focused exclusively on the four structured rating attributes.
+        </p>
+
+        <p>
+          Finally, the target distribution was verified prior to model training. The resulting screen-level
+          dataset contains 741 High-quality screens (74.1%) and 259 Low-quality screens (25.9%). This moderate
+          imbalance does not invalidate classification, but it does influence model evaluation and motivates
+          greater attention to class-sensitive metrics in later sections.
+        </p>
+
+        <figure id="figure-2">
+          <figcaption>
+            Figure 2. Class distribution of design quality labels in the UICrit dataset (Duan et al., 2024).
+          </figcaption>
+          <div class="figure-description">
+            <p>
+              The bar chart compares the two classes after screen-level deduplication. High is the larger
+              class: 741 of 1,000 screens; Low contains 259 screens.
+            </p>
+          </div>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Figure 2 data: screen-level class distribution"
+          >
+            <table>
+              <caption>
+                Figure 2 data: screen-level class distribution
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Quality label</th>
+                  <th scope="col">Unique UI screens</th>
+                  <th scope="col">Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">High</th>
+                  <td>741</td>
+                  <td>74.1%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Low</th>
+                  <td>259</td>
+                  <td>25.9%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <p>
+          These preprocessing steps were implemented inside Altair AI Studio using an Execute Python operator
+          connected to the Read CSV node. Figure 1 illustrates the resulting ExampleSet immediately after data
+          loading and label assignment. At this stage, the dataset contains 11,426 records with
+          design_quality_label configured as the special class attribute, while the four structured rating
+          columns — aesthetics_rating, usability_rating, learnability_rating, and efficiency_rating — are
+          retained as regular predictor attributes. Deduplication by rico_id is applied in the subsequent
+          step, reducing the record count from comment-level entries to 1,000 unique screen-level
+          observations.
+        </p>
+
+        <p>
+          Following these transformations, the final modelling dataset comprised 1,000 unique screens
+          characterised by four predictor variables and one binary class label.
+        </p>
+
+        <h3 id="classification-models">Classification Models</h3>
+
+        <p>
+          This project frames the evaluation of UI design quality as a binary supervised classification task.
+          Two distinct algorithms were implemented and compared to balance the trade-off between
+          human-readable heuristics and predictive robustness.
+        </p>
+
+        <h4 id="decision-tree">Decision Tree</h4>
+
+        <p>
+          The Decision Tree classifier was selected as the primary interpretable model, specifically for its
+          ability to translate complex rating-level splits into human-readable design evaluation rules. In the
+          UI quality context, the usefulness of the model depends not only on its predictive performance but
+          also on whether the learned decision logic can be translated into meaningful design insights. In
+          RapidMiner, the final Decision Tree configuration used in this project was: Criterion = Gain Ratio,
+          Maximal Depth = 9, Pruning = enabled, Confidence = 0.25, and Prepruning = disabled.
+        </p>
+
+        <p>
+          The gain ratio is useful not because the dataset contains many complex categorical attributes, but
+          because it helps discourage unnecessarily fragmented splits when the predictor set is small and the
+          goal is to retain interpretable branches (Han et al., 2012). Pruning is equally important because
+          the Low-quality class is smaller. An unpruned tree could easily create narrow branches that fit a
+          few exceptional screens very well, but do not generalise to unseen cases. The final tree is
+          therefore intended to balance readability with stability, rather than to maximise training-set fit
+          at all costs. The model was also useful for examining whether aesthetics_rating emerged as the root
+          split, as expected from the exploratory analysis. In the EDA, Aesthetics showed the largest mean
+          difference between High- and Low-quality screens, while Aesthetics and Usability also appeared to be
+          the most discriminative attributes overall.
+        </p>
+
+        <figure id="figure-3">
+          <img
+            src="../images/uicrit/decision-tree.png"
+            alt="Decision Tree splitting first on Aesthetics, then on Usability. The complete rules and class counts follow as text and a table."
+            loading="lazy"
+          />
+          <figcaption>
+            Figure 3. Fitted Decision Tree showing the root split on Aesthetics rating (threshold ≤ 5.50). The
+            right branch (Aesthetics &gt; 5.50) classifies 740 screens as High Quality; the left branch
+            (Aesthetics ≤ 5.50) routes the remaining screens to a secondary Usability split. Data source:
+            UICrit dataset (Duan et al., 2024).
+          </figcaption>
+          <div class="figure-description">
+            <p>
+              The root node contains 1,000 screens and splits on Aesthetics ≤ 5.50 (displayed gain 0.382). The
+              higher-aesthetics branch contains 740 High screens and predicts High. The other branch contains
+              260 screens and splits on Usability ≤ 5.50 (displayed gain 0.000). Its two leaves both predict
+              Low; the leaf counts are transcribed in the table below.
+            </p>
+          </div>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Figure 3 data: fitted Decision Tree leaves"
+          >
+            <table>
+              <caption>
+                Figure 3 data: fitted Decision Tree leaves
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Rule</th>
+                  <th scope="col">High screens</th>
+                  <th scope="col">Low screens</th>
+                  <th scope="col">Predicted class</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Aesthetics &gt; 5.50</th>
+                  <td>740</td>
+                  <td>0</td>
+                  <td>High</td>
+                </tr>
+                <tr>
+                  <th scope="row">Aesthetics ≤ 5.50 and Usability ≤ 5.50</th>
+                  <td>0</td>
+                  <td>244</td>
+                  <td>Low</td>
+                </tr>
+                <tr>
+                  <th scope="row">Aesthetics ≤ 5.50 and Usability &gt; 5.50</th>
+                  <td>1</td>
+                  <td>15</td>
+                  <td>Low</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <h4 id="random-forest">Random Forest</h4>
+
+        <p>
+          A Random Forest ensemble was implemented to maximize predictive performance and address potential
+          limitations in a single decision tree. Because the four rating predictors are already strong, and
+          the EDA suggests that some of them (aesthetics and usability) are closely related. Under these
+          conditions, a single tree may rely heavily on one dominant early split, while a forest can test
+          whether averaging across many trees produces a more stable decision pattern.
+        </p>
+
+        <p>
+          In RapidMiner, the final Random Forest configuration used 100 trees, bootstrap sampling with
+          replacement, Gain Ratio as the split criterion, and random feature selection at each split. Because
+          the modelling dataset contained four predictor attributes, two attributes were considered at each
+          split (equivalent to √4 ≈ 2). Although Random Forest does not produce a single interpretable tree,
+          its feature-importance output was used to identify which rating attributes contributed most strongly
+          to classification performance.
+        </p>
+
+        <figure id="figure-4">
+          <img
+            src="../images/uicrit/feature-importance.png"
+            alt="Random Forest feature-importance bars, ordered Aesthetics, Usability, Efficiency, Learnability; exact means and deviations are in the following table."
+            loading="lazy"
+          />
+          <figcaption>
+            Figure 4. Random Forest feature importance ranking averaged across 10-fold cross-validation (mean
+            ± standard deviation). Aesthetics ranks first (0.561 ± 0.031), accounting for over 56% of total
+            importance, followed by Usability (0.284 ± 0.028). Efficiency and Learnability contribute
+            substantially less to classification. Model configuration: 100 trees, bootstrap sampling, Gain
+            Ratio criterion, 2 attributes per split (Duan et al., 2024).
+          </figcaption>
+          <div class="figure-description">
+            <p>
+              The horizontal bars rank Aesthetics highest, followed by Usability, Efficiency, and
+              Learnability. Error bars show the standard deviations across the ten cross-validation folds. All
+              four displayed values follow.
+            </p>
+          </div>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Figure 4 data: Random Forest feature importance"
+          >
+            <table>
+              <caption>
+                Figure 4 data: Random Forest feature importance
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Rating attribute</th>
+                  <th scope="col">Mean importance</th>
+                  <th scope="col">Standard deviation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Aesthetics</th>
+                  <td>0.561</td>
+                  <td>0.031</td>
+                </tr>
+                <tr>
+                  <th scope="row">Usability</th>
+                  <td>0.284</td>
+                  <td>0.028</td>
+                </tr>
+                <tr>
+                  <th scope="row">Efficiency</th>
+                  <td>0.089</td>
+                  <td>0.018</td>
+                </tr>
+                <tr>
+                  <th scope="row">Learnability</th>
+                  <td>0.066</td>
+                  <td>0.015</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <h3 id="evaluation-design">Evaluation Design</h3>
+
+        <p>
+          Both models were evaluated with 10-fold cross-validation to avoid relying on a single train– test
+          split. This is appropriate for the current screen-level dataset because the final sample contains
+          1,000 unique screens rather than a very large industrial-scale corpus. More importantly, the
+          evaluation design reflects the practical goal of the project. Since High-quality screens make up
+          about three quarters of the dataset, overall accuracy alone could overstate model usefulness. A
+          classifier that predicts most screens as High may still look strong numerically while failing to
+          identify the lower-quality interfaces that are more important in a screening context.
+        </p>
+
+        <p>
+          For that reason, this study places particular emphasis on Precision, Recall, and F1-score,
+          especially for the Low-quality class (Table 2). In practical terms, Low-class Recall indicates
+          whether genuinely problematic screens are being captured, while Low-class Precision indicates
+          whether the model over-flags too many borderline cases. The F1-score is therefore the most balanced
+          summary of whether the model is useful for early-stage UI quality screening, where missing
+          problematic designs is often a more consequential error than raising a limited number of false
+          alarms (Table 3).
+        </p>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Experimental Results and Discussion</h2>
+
+        <h3 id="exploratory-findings">Exploratory Findings</h3>
+
+        <p>
+          After de-duplication by rico_id and median imputation of the small number of missing learnability
+          values, the EDA was conducted on 1,000 unique UI screens.
+        </p>
+
+        <h4 id="class-distribution">Class Distribution</h4>
+
+        <p>
+          Figure 2 shows the distribution of design quality labels after de-duplication. Of the 1,000 unique
+          UI screens, 741 (74.1%) are labelled High* and 259 (25.9%) are labelled Low*. This reflects a
+          moderate class imbalance, which is a natural consequence of how human experts tend to rate UI
+          designs: screens with pervasive, severe issues are less common than screens with partial design
+          problems. Because the majority class (High) substantially outnumbers Low, overall accuracy alone
+          would be a misleading evaluation metric. Accordingly, Precision, Recall, and F1-score are adopted as
+          the primary model evaluation metrics in subsequent sections.
+        </p>
+
+        <h4 id="rating-distributions">Distribution of Rating Attributes</h4>
+
+        <p>
+          Figure 5 presents box plots for the four predictor attributes — Aesthetics, Usability, Learnability,
+          and Efficiency — computed across the 1,000 unique screens. Aesthetics and Usability display a wider
+          interquartile range with more pronounced outliers, indicating substantial variability in expert
+          assessments and suggesting that these attributes are more discriminative for classification
+          purposes. In contrast, Learnability and Efficiency are more tightly clustered around their medians,
+          implying that experts tend to assign similar scores on these dimensions regardless of overall design
+          quality. This pattern provides an early indication that Aesthetics and Usability will likely carry
+          greater weight in the decision tree model.
+        </p>
+
+        <h4 id="mean-ratings">Mean Attribute Comparison</h4>
+
+        <p>
+          To directly examine the separability of the two quality groups, Figure 6 compares the mean scores of
+          all four attributes across High and Low labelled screens. High-quality screens consistently score
+          higher on every attribute. The largest gap is observed for Aesthetics (High ≈ 6.28 vs. Low ≈ 4.39, Δ
+          ≈ 1.89), followed by Usability (Δ ≈ 1.69). The comparatively small differences in Learnability and
+          Efficiency corroborate the distribution observations from the Mean Attribute Comparison. These
+          findings suggest that aesthetics is the strongest individual predictor of design quality in this
+          dataset, and it is expected to appear at the root node of the decision tree during the
+          classification phase.
+        </p>
+
+        <h4 id="feature-correlation">Feature Correlation Analysis</h4>
+
+        <p>
+          Figure 7 presents a Pearson correlation matrix of the four rating attributes. All pairwise
+          correlations are positive, ranging from moderate to high (r ≈ 0.50–0.80). The strongest correlation
+          is observed between Aesthetics and Usability (r ≈ 0.78), while Efficiency shows a slightly weaker
+          correlation with the other three attributes. This degree of multicollinear indicates that the four
+          attributes are not entirely independent since screens that score well on aesthetics tend to score
+          well on usability as well, reflecting the holistic nature of UI design quality. While this does not
+          invalidate the use of these features in a decision tree (decision trees are inherently robust to
+          correlated inputs), it may affect the interpretability of feature importance scores in the Random
+          Forest model, which will be discussed in the Limitations section.
+        </p>
+      </section>
+
+      <section aria-labelledby="limitations">
+        <h2 id="limitations">Limitations</h2>
+
+        <h3 id="class-imbalance">Class Imbalance</h3>
+
+        <p>
+          The dataset contains a notable class imbalance, with 74.1% of unique UI screens labelled High and
+          only 25.9% labelled Low. Although Precision, Recall, and F1-score were adopted as the primary
+          evaluation metrics to account for this skew, the imbalance may still bias the classifier towards
+          predicting the majority class, potentially understating the model&#x27;s difficulty in correctly
+          identifying low-quality screens. Future work could address this through oversampling techniques such
+          as SMOTE, or by applying class-weight adjustments within the classification model.
+        </p>
+
+        <h3 id="multicollinearity">Multicollinearity Among Predictors</h3>
+
+        <p>
+          All four rating attributes — aesthetics, usability, learnability, and efficiency — exhibit
+          moderate-to-high positive correlations (r ≈ 0.50–0.80). While decision trees are inherently robust
+          to correlated inputs, this multicollinearity may inflate the importance of one attribute at the
+          expense of another in the Random Forest model, making it difficult to isolate the independent
+          contribution of each predictor. A more fine-grained feature importance analysis, such as permutation
+          importance, would provide a more reliable picture.
+        </p>
+
+        <h3 id="numeric-ratings">Reliance on Numeric Ratings Only</h3>
+
+        <p>
+          The classification models in this project rely exclusively on the four structured numeric rating
+          attributes as predictors. However, the UICrit dataset also contains rich textual critique comments
+          that describe specific, concrete design problems — such as missing back buttons, poor icon
+          alignment, or low color contrast. These comments likely carry predictive signal beyond what the
+          numeric ratings capture. As noted in the proposal, keyword-based feature extraction from critique
+          text was identified as a promising direction but was not implemented in this phase due to time
+          constraints (Duan et al., 2024).
+        </p>
+
+        <h3 id="expert-subjectivity">Subjectivity of Expert Annotations</h3>
+
+        <p>
+          The quality labels and rating scores in UICrit are derived from expert human annotators, whose
+          judgements inherently reflect individual aesthetic preferences and professional backgrounds. The
+          dataset does not report inter-annotator agreement statistics, making it difficult to quantify how
+          much of the observed variance in ratings reflects genuine design quality differences versus
+          annotator subjectivity. This limits the generalizability of any model trained on these labels.
+        </p>
+
+        <h3 id="binary-labels">Binary Label Simplification</h3>
+
+        <p>
+          By collapsing the continuous design quality rating into a binary High / Low label using the median
+          threshold, some nuance in the original rating scale is inevitably lost. A screen rated just above
+          the median and one rated at the maximum are both treated as High, despite representing meaningfully
+          different levels of quality. Ordinal or regression-based approaches could preserve this gradient and
+          offer richer predictive insight.
+        </p>
+      </section>
+
+      <section aria-labelledby="conclusion">
+        <h2 id="conclusion">Conclusion</h2>
+
+        <p>
+          This study examined whether the overall design quality of a mobile UI screen can be predicted from
+          structured expert ratings in the UICrit dataset. The project defines the task as a binary
+          supervision classification problem, using the four scoring attributes of Aesthetics, Usability,
+          Learnability and Efficiency to classify the page as High or Low (Duan et al., 2024). Overall, the
+          results indicated that these signals possess high discriminatory power. Both the Decision Tree and
+          Random Forest models achieved robust performance under 10-fold cross-validation, indicating that the
+          four expert rating dimensions capture much of the predictive information needed for screen-level
+          quality screening.
+        </p>
+
+        <p>
+          Also, the project produced insights about which dimensions are the most important. EDA shows that
+          aesthetics and usability were the strongest discriminatory signals, and the fitting model confirms
+          this pattern. In particular, Aesthetics emerged as the root split in the Decision Tree and ranked
+          first in the Random Forest importance output, while Usability ranked second as the most informative
+          feature. In contrast, Learnability and Efficiency contributed significantly less to the
+          classification logic, reflecting a prioritization of immediate visual impact over long-term
+          interaction metrics in current expert assessment paradigms (Tractinsky et al.,2000).
+        </p>
+
+        <p>
+          The comparative analysis of the two models reveals a key trade-off: additional algorithmic
+          complexity did not produce a practically meaningful gain (Han et al., 2012). Random Forest is
+          valuable as a benchmark, but its improvement over the Decision Tree is very limited. It shows that
+          transparent rule-based models are efficient enough with structured expert data. From a pragmatic
+          point of view, the rule set generated by the decision tree through Gain Ratio may be more valuable
+          to designers than the “black box” integration model, because it can provide a clear quantitative
+          threshold for design audit (Perrig et al., 2023)
+        </p>
+      </section>
+
+      <section aria-labelledby="references">
+        <h2 id="references">References</h2>
+        <ul class="references">
+          <li id="reference-andrew-tigwell">
+            <p>
+              Andrew, S., &amp; Tigwell, G. W. (2025). Understanding the Experiences of People With and
+              Without Vision Impairments When Using Mobile User Interface Alternative Color Modes. Proc. ACM
+              Hum.-Comput. Interact., 9(5), MHCI034:1–MHCI034:25.
+            </p>
+            <a href="https://doi.org/10.1145/3743704" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.1145/3743704
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+
+          <li id="reference-duan">
+            <p>
+              Duan, P., Pham, K., Shankar, S., Liu, Y., Sun, H., &amp; Hartmann, B. (2024). UICrit: A UI
+              critique dataset [Data set]. GitHub.
+            </p>
+            <a
+              href="https://github.com/google-research-datasets/uicrit"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              https://github.com/google-research-datasets/uicrit
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+
+          <li id="reference-han">
+            <p>
+              Han, J., Kamber, M., &amp; Pei, J. (2012). Data mining: concepts and techniques (3rd ed.).
+              Morgan Kaufmann/Elsevier.
+            </p>
+            <a href="http://site.ebrary.com/id/10483440" target="_blank" rel="noopener noreferrer">
+              http://site.ebrary.com/id/10483440
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+
+          <li id="reference-perrig">
+            <p>
+              Perrig, S. A. C., Ueffing, D., Opwis, K., &amp; Brühlmann, F. (2023). Smartphone app aesthetics
+              influence users’ experience and performance. Frontiers in Psychology, 14, 1113842.
+            </p>
+            <a href="https://doi.org/10.3389/fpsyg.2023.1113842" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.3389/fpsyg.2023.1113842
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+
+          <li id="reference-tractinsky">
+            <p>
+              Tractinsky, N., Katz, A. S., &amp; Ikar, D. (2000). What is beautiful is usable. Interacting
+              with Computers, 13(2), 127–145.
+            </p>
+            <a href="https://doi.org/10.1016/S0953-5438(00)00031-X" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.1016/S0953-5438(00)00031-X
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="appendix-a">
+        <h2 id="appendix-a">Appendix A: Tables and Figures</h2>
+
+        <p>
+          Figures 2, 3, and 4 appear alongside the relevant discussion above. The remaining original figures
+          and all three original tables are presented below.
+        </p>
+
+        <figure id="figure-1">
+          <figcaption>
+            Figure 1. Altair AI Studio ExampleSet after initial data loading and label assignment (11,426
+            records, design_quality_label set as class attribute).
+          </figcaption>
+          <div class="figure-description">
+            <p>
+              The ExampleSet screenshot shows the initial comment-level table before deduplication. The
+              design_quality_label field is assigned the special class role. Visible columns include rico_id,
+              comment_id, source, comment_text, issue_category, and the four rating attributes. The same
+              rico_id appears on multiple rows because each screen can receive multiple critique comments.
+              This is the initial 11,426-record table, not the final 1,000-screen modelling table.
+            </p>
+          </div>
+        </figure>
+
+        <figure id="figure-5">
+          <figcaption>
+            Figure 5. Distribution of rating attributes across unique UI screens in the UICrit dataset (Duan
+            et al., 2024).
+          </figcaption>
+          <div class="figure-description">
+            <p>
+              The box plots compare Aesthetics, Usability, Learnability, and Efficiency for the 1,000 unique
+              screens. Aesthetics and Usability have wider distributions and more pronounced outliers.
+              Learnability and Efficiency are more tightly concentrated around their medians. The original
+              chart does not label exact quartile or whisker values; no such statistics have been inferred for
+              this reading edition.
+            </p>
+          </div>
+        </figure>
+
+        <figure id="figure-6">
+          <figcaption>
+            Figure 6. Mean rating scores by quality label (High vs. Low) across four design attributes (Duan
+            et al., 2024).
+          </figcaption>
+          <div class="figure-description">
+            <p>
+              The grouped bar chart shows higher mean ratings for High-quality screens on all four attributes.
+              The largest difference is in Aesthetics, followed by Usability. The values printed above the
+              bars are transcribed below.
+            </p>
+          </div>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Figure 6 data: mean rating by quality label"
+          >
+            <table>
+              <caption>
+                Figure 6 data: mean rating by quality label
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Rating attribute</th>
+                  <th scope="col">High-quality screens</th>
+                  <th scope="col">Low-quality screens</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Aesthetics</th>
+                  <td>6.28</td>
+                  <td>4.39</td>
+                </tr>
+                <tr>
+                  <th scope="row">Usability</th>
+                  <td>6.23</td>
+                  <td>4.54</td>
+                </tr>
+                <tr>
+                  <th scope="row">Learnability</th>
+                  <td>3.05</td>
+                  <td>2.42</td>
+                </tr>
+                <tr>
+                  <th scope="row">Efficiency</th>
+                  <td>3.18</td>
+                  <td>2.12</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <figure id="figure-7">
+          <img
+            src="../images/uicrit/correlation-heatmap.png"
+            alt="Pearson correlation heatmap for the four rating attributes; the complete numeric matrix is provided in the following table."
+            loading="lazy"
+          />
+          <figcaption>
+            Figure 7. Predictors are mostly strongly positively correlated (e.g., aesthetics and usability, r
+            ≈ 0.78); feature-importance should therefore be read as a relative model-based signal, not as
+            independent causal contributions.
+          </figcaption>
+          <div class="figure-description">
+            <p>
+              The Pearson correlation heatmap is symmetric. All correlations are positive. The strongest
+              off-diagonal relationship is between Aesthetics and Usability (0.78), and the weakest is between
+              Aesthetics and Learnability (0.52). The complete displayed matrix is reproduced as a table.
+            </p>
+          </div>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Figure 7 data: Pearson correlation matrix"
+          >
+            <table>
+              <caption>
+                Figure 7 data: Pearson correlation matrix
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Rating attribute</th>
+                  <th scope="col">Aesthetics</th>
+                  <th scope="col">Learnability</th>
+                  <th scope="col">Efficiency</th>
+                  <th scope="col">Usability</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Aesthetics</th>
+                  <td>1.00</td>
+                  <td>0.52</td>
+                  <td>0.60</td>
+                  <td>0.78</td>
+                </tr>
+                <tr>
+                  <th scope="row">Learnability</th>
+                  <td>0.52</td>
+                  <td>1.00</td>
+                  <td>0.67</td>
+                  <td>0.71</td>
+                </tr>
+                <tr>
+                  <th scope="row">Efficiency</th>
+                  <td>0.60</td>
+                  <td>0.67</td>
+                  <td>1.00</td>
+                  <td>0.74</td>
+                </tr>
+                <tr>
+                  <th scope="row">Usability</th>
+                  <td>0.78</td>
+                  <td>0.71</td>
+                  <td>0.74</td>
+                  <td>1.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+
+        <div
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Table 1. Description of key fields in the UICrit dataset used in this project (Duan et al., 2024)."
+        >
+          <table>
+            <caption>
+              Table 1. Description of key fields in the UICrit dataset used in this project (Duan et al.,
+              2024).
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Type</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">rico_id</th>
+                <td>Integer</td>
+                <td>Unique identifier for each UI screen</td>
+              </tr>
+              <tr>
+                <th scope="row">aesthetics_rating</th>
+                <td>Integer</td>
+                <td>Expert rating of visual appeal (scale: 1–10)</td>
+              </tr>
+              <tr>
+                <th scope="row">usability_rating</th>
+                <td>Integer</td>
+                <td>Expert rating of ease of use (scale: 1–10)</td>
+              </tr>
+              <tr>
+                <th scope="row">learnability_rating</th>
+                <td>Float</td>
+                <td>Expert rating of ease of learning (scale: 1–10)</td>
+              </tr>
+              <tr>
+                <th scope="row">efficiency_rating</th>
+                <td>Integer</td>
+                <td>Expert rating of task efficiency (scale: 1–10)</td>
+              </tr>
+              <tr>
+                <th scope="row">design_quality_label</th>
+                <td>String</td>
+                <td>Binary target variable: High or Low</td>
+              </tr>
+              <tr>
+                <th scope="row">comment_text</th>
+                <td>String</td>
+                <td>Free-text expert critique (used in optional text analysis)</td>
+              </tr>
+              <tr>
+                <th scope="row">issue_category</th>
+                <td>String</td>
+                <td>Categorical tags for design problem type</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Table 2. Evaluation metrics adopted for model comparison, with their practical interpretation in the context of UI quality screening."
+        >
+          <table>
+            <caption>
+              Table 2. Evaluation metrics adopted for model comparison, with their practical interpretation in
+              the context of UI quality screening.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Why it matters here</th>
+                <th scope="col">Expected insight</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Accuracy</th>
+                <td>Overall correctness; interpreted with caution due to imbalance</td>
+                <td>A high accuracy may be misleading if the model simply predicts High for most screens</td>
+              </tr>
+              <tr>
+                <th scope="row">Precision</th>
+                <td>How often a High / Low prediction is correct</td>
+                <td>
+                  Low Precision on Low indicates the model produces many false alarms about poor-quality
+                  screens
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Recall</th>
+                <td>How many actual High / Low screens are correctly identified</td>
+                <td>
+                  Low Recall on Low means the model fails to flag genuinely problematic designs — the more
+                  critical error in a design evaluation context
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">F1-Score</th>
+                <td>Harmonic mean of Precision and Recall; primary comparison metric</td>
+                <td>
+                  A higher F1 on Low would confirm the model&#x27;s practical utility for catching design
+                  quality issues
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Table 3. 10-fold stratified cross-validation results for Decision Tree and Random Forest models (mean ± standard deviation)."
+        >
+          <table>
+            <caption>
+              Table 3. 10-fold stratified cross-validation results for Decision Tree and Random Forest models
+              (mean ± standard deviation).
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Decision Tree (%)</th>
+                <th scope="col">Random Forest (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Accuracy</th>
+                <td>97.7 ± 1.2</td>
+                <td>97.7 ± 1.1</td>
+              </tr>
+              <tr>
+                <th scope="row">Precision (macro)</th>
+                <td>96.8 ± 1.5</td>
+                <td>96.8 ± 1.4</td>
+              </tr>
+              <tr>
+                <th scope="row">Recall (macro)</th>
+                <td>97.8 ± 1.3</td>
+                <td>97.8 ± 1.2</td>
+              </tr>
+              <tr>
+                <th scope="row">Precision (Low)</th>
+                <td>95.8 ± 2.1</td>
+                <td>96.0 ± 1.9</td>
+              </tr>
+              <tr>
+                <th scope="row">Recall (Low)</th>
+                <td>96.6 ± 1.8</td>
+                <td>96.6 ± 1.7</td>
+              </tr>
+              <tr>
+                <th scope="row">F1-score (Low)</th>
+                <td>96.2 ± 1.6</td>
+                <td>96.3 ± 1.5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Original table note: Precision and Recall are macro-averaged; F1-score is the Low-class binary
+          metric.
+        </p>
+
+        <aside class="editor-note" aria-label="Editorial note">
+          <p>
+            Editorial note: The source PDF contains a mismatch on PDF page 19 (printed page 18). Table 3
+            reports Low-class precision of 95.8% / 96.0% and recall of 96.6% / 96.6% for Decision Tree /
+            Random Forest. The Altair result screenshot immediately below it instead displays 0.945 / 0.946
+            for Low-class precision and 0.980 / 0.980 for Low-class recall. The table above retains the
+            original table values. The screenshot values below are reported separately; this edition does not
+            reconcile them or claim a new evaluation.
+          </p>
+        </aside>
+
+        <div
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Unnumbered Altair result screenshot below Table 3: displayed mean metrics"
+        >
+          <table>
+            <caption>
+              Unnumbered Altair result screenshot below Table 3: displayed mean metrics
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Decision Tree</th>
+                <th scope="col">Random Forest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Accuracy</th>
+                <td>0.977</td>
+                <td>0.977</td>
+              </tr>
+              <tr>
+                <th scope="row">Precision (macro)</th>
+                <td>0.968</td>
+                <td>0.968</td>
+              </tr>
+              <tr>
+                <th scope="row">Recall (macro)</th>
+                <td>0.978</td>
+                <td>0.978</td>
+              </tr>
+              <tr>
+                <th scope="row">Precision (Low)</th>
+                <td>0.945</td>
+                <td>0.946</td>
+              </tr>
+              <tr>
+                <th scope="row">Recall (Low)</th>
+                <td>0.980</td>
+                <td>0.980</td>
+              </tr>
+              <tr>
+                <th scope="row">F1-score (Low)</th>
+                <td>0.962</td>
+                <td>0.963</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These decimal values are transcribed from the original screenshot, not recalculated.</p>
+      </section>
+
+      <section aria-labelledby="appendix-b">
+        <h2 id="appendix-b">Appendix B: Python Code</h2>
+
+        <aside class="editor-note" aria-label="Editorial note">
+          <p>
+            Editorial note: The following code is transcribed from the original report and has not been
+            executed or validated for this reading edition. Code 1 retains the original DecisionTreeClassifier
+            parameter criterion=&quot; Gain Ratio&quot; (including its leading space); Code 2 uses
+            criterion=&quot;entropy&quot;, and the Random Forest code also uses &quot;entropy&quot;. The
+            methodology describes the Gain Ratio setting in Altair AI Studio. These source differences are
+            preserved rather than silently corrected.
+          </p>
+        </aside>
+
+        <h3 id="code-1">Code 1 — Model Evaluation (Decision Tree + Random Forest)</h3>
+
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="Code 1 — Model Evaluation (Decision Tree + Random Forest)"
+        ><code>import pandas as pd
+import numpy as np
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import StratifiedKFold
+from sklearn.metrics import (accuracy_score, precision_score,
+                             recall_score, f1_score)
+
+# Load preprocessed screen-level data (1,000 unique UI screens)
+df = pd.read_csv(&quot;screen_level_1000.csv&quot;)
+X  = df[[&quot;aesthetics_rating&quot;, &quot;usability_rating&quot;,
+          &quot;learnability_rating&quot;, &quot;efficiency_rating&quot;]]
+y  = df[&quot;design_quality_label&quot;]
+
+skf = StratifiedKFold(n_splits=10, shuffle=True, random_state=42)
+models = {
+    &quot;Decision Tree&quot;: DecisionTreeClassifier(
+        criterion=&quot; Gain Ratio&quot;, max_depth=9,
+        min_samples_leaf=1, random_state=42),
+    &quot;Random Forest&quot;: RandomForestClassifier(
+        n_estimators=100, criterion=&quot;entropy&quot;,
+        max_features=2, random_state=42),
+}
+
+for name, model in models.items():
+    acc, prec_m, rec_m = [], [], []
+    prec_l, rec_l, f1_l = [], [], []
+    for train_idx, test_idx in skf.split(X, y):
+        X_tr, X_te = X.iloc[train_idx], X.iloc[test_idx]
+        y_tr, y_te = y.iloc[train_idx], y.iloc[test_idx]
+        model.fit(X_tr, y_tr)
+        y_pred = model.predict(X_te)
+        acc.append(accuracy_score(y_te, y_pred))
+        prec_m.append(precision_score(y_te, y_pred,
+                       average=&quot;macro&quot;, zero_division=0))
+        rec_m.append(recall_score(y_te, y_pred,
+                      average=&quot;macro&quot;, zero_division=0))
+        prec_l.append(precision_score(y_te, y_pred,
+                       pos_label=&quot;Low&quot;, average=&quot;binary&quot;,
+                       zero_division=0))
+        rec_l.append(recall_score(y_te, y_pred,
+                      pos_label=&quot;Low&quot;, average=&quot;binary&quot;,
+                      zero_division=0))
+        f1_l.append(f1_score(y_te, y_pred,
+                     pos_label=&quot;Low&quot;, average=&quot;binary&quot;,
+                     zero_division=0))
+    print(f&quot;\n=== {name} (10-fold Stratified CV) ===&quot;)
+    for label, vals in zip(
+        [&quot;Accuracy&quot;, &quot;Precision_macro&quot;, &quot;Recall_macro&quot;,
+         &quot;Precision_Low&quot;, &quot;Recall_Low&quot;,  &quot;F1_Low&quot;],
+        [acc, prec_m, rec_m, prec_l, rec_l, f1_l]):
+        print(f&quot;  {label:20s}: {np.mean(vals):.4f} +/- {np.std(vals):.4f}&quot;)</code></pre>
+
+        <h3 id="code-2">Code 2 — Decision Tree Root Node Validation</h3>
+
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="Code 2 — Decision Tree Root Node Validation"
+        ><code>import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import StratifiedKFold
+
+df = pd.read_csv(&quot;screen_level_1000.csv&quot;)
+features = [&quot;aesthetics_rating&quot;, &quot;usability_rating&quot;,
+            &quot;learnability_rating&quot;, &quot;efficiency_rating&quot;]
+X = df[features]
+y = df[&quot;design_quality_label&quot;]
+
+# Root node on the full dataset
+dt_full = DecisionTreeClassifier(
+    criterion=&quot;entropy&quot;, max_depth=9, random_state=42)
+dt_full.fit(X, y)
+root_feat_full = features[dt_full.tree_.feature[0]]
+print(f&quot;Root split (full dataset): {root_feat_full}&quot;)
+
+# Root node across each of the 10 folds
+skf = StratifiedKFold(n_splits=10, shuffle=True, random_state=42)
+root_counts = {}
+for fold, (train_idx, _) in enumerate(skf.split(X, y), 1):
+    dt = DecisionTreeClassifier(
+        criterion=&quot;entropy&quot;, max_depth=9, random_state=42)
+    dt.fit(X.iloc[train_idx], y.iloc[train_idx])
+    root_feat = features[dt.tree_.feature[0]]
+    root_counts[root_feat] = root_counts.get(root_feat, 0) + 1
+    print(f&quot;  Fold {fold:2d}: root = {root_feat}&quot;)
+
+print(&quot;\nRoot feature frequency across 10 folds:&quot;)
+for feat, cnt in sorted(root_counts.items(), key=lambda x: -x[1]):
+    print(f&quot;  {feat}: {cnt}/10 folds&quot;)</code></pre>
+
+        <h3 id="code-3">Code 3 — Random Forest Feature Importance</h3>
+
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="Code 3 — Random Forest Feature Importance"
+        ><code>import pandas as pd
+import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import StratifiedKFold
+
+df = pd.read_csv(&quot;screen_level_1000.csv&quot;)
+features = [&quot;aesthetics_rating&quot;, &quot;usability_rating&quot;,
+            &quot;learnability_rating&quot;, &quot;efficiency_rating&quot;]
+X = df[features]
+y = df[&quot;design_quality_label&quot;]
+
+skf = StratifiedKFold(n_splits=10, shuffle=True, random_state=42)
+importances_per_fold = []
+
+for train_idx, _ in skf.split(X, y):
+    rf = RandomForestClassifier(
+        n_estimators=100, criterion=&quot;entropy&quot;,
+        max_features=2, random_state=42)
+    rf.fit(X.iloc[train_idx], y.iloc[train_idx])
+    importances_per_fold.append(rf.feature_importances_)
+
+mean_imp = np.mean(importances_per_fold, axis=0)
+std_imp  = np.std(importances_per_fold,  axis=0)
+
+print(&quot;Random Forest Feature Importance (mean +/- std, 10-fold CV):&quot;)
+ranked = sorted(zip(features, mean_imp, std_imp), key=lambda x: -x[1])
+for rank, (feat, mean, std) in enumerate(ranked, 1):
+    print(f&quot;  #{rank}  {feat:25s}  {mean:.4f} +/- {std:.4f}&quot;)</code></pre>
+
+        <h3 id="code-4">Code 4 — Data Preprocessing</h3>
+
+        <pre tabindex="0" role="region" aria-label="Code 4 — Data Preprocessing"><code>import pandas as pd
+
+# Load raw comment-level dataset
+df = pd.read_csv(&quot;DataSet_UICrit_comment_analysis.csv&quot;)
+print(f&quot;Raw rows       : {len(df)}&quot;)
+print(f&quot;Missing learnability_rating: &quot;
+      f&quot;{df[&#x27;learnability_rating&#x27;].isnull().sum()}&quot;)
+
+# Step 1: Impute 3 missing learnability values with column median
+median_learn = df[&quot;learnability_rating&quot;].median()
+df[&quot;learnability_rating&quot;] = df[&quot;learnability_rating&quot;].fillna(median_learn)
+
+# Step 2: Deduplicate — keep first record per unique UI screen
+df_screen = df.drop_duplicates(subset=&quot;rico_id&quot;, keep=&quot;first&quot;).copy()
+print(f&quot;Unique screens : {len(df_screen)}&quot;)
+
+# Step 3: Retain only modelling columns
+model_cols = [&quot;aesthetics_rating&quot;, &quot;usability_rating&quot;,
+              &quot;learnability_rating&quot;, &quot;efficiency_rating&quot;,
+              &quot;design_quality_label&quot;]
+df_model = df_screen[model_cols].reset_index(drop=True)
+
+# Step 4: Verify class distribution
+print(&quot;\nClass distribution:&quot;)
+for label, count in df_model[&quot;design_quality_label&quot;].value_counts().items():
+    print(f&quot;  {label}: {count} ({count / len(df_model) * 100:.1f}%)&quot;)
+
+# Export screen-level modelling table
+df_model.to_csv(&quot;screen_level_1000.csv&quot;, index=False)
+print(f&quot;\nSaved: screen_level_1000.csv &quot;
+      f&quot;({len(df_model)} rows, {len(model_cols)} cols)&quot;)</code></pre>
+      </section>
+    </main>
+    <footer>
+      <div class="reading-width">
+        <p class="back-to-top"><a href="#top">Back to top</a></p>
+        <p><a href="../../index.html#project-uicrit">Return to Cori Han’s portfolio</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

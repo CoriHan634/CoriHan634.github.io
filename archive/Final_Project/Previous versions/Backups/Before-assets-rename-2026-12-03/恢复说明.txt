@@ -1,3 +1,0 @@
-资源文件夹改名之前的完整页面备份。
-可直接打开本目录 Cori Han | Portfolio.html 对比。
-恢复时将当前 portfolio-assets 改回 cori-portfolio-v3，再用本目录 HTML 恢复原资源路径；本目录的同名资源文件夹也保留了改名前副本。
