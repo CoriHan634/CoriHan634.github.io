@@ -1,5 +1,5 @@
 {
-  "source_pdf": "/Users/oh_cori/Downloads/630_Final_Project_revised.pdf",
+  "source_pdf": "630_Final_Project_revised.pdf",
   "images": [
     {
       "file": "decision-tree.png",
@@ -29,16 +29,6 @@
       "height": 875,
       "byte_count": 90791,
       "sha256": "b87dd88376da8af3218feed5f00bc3f99cf2ebaca91413eaabdad70a60242b5f",
-      "extraction": "Original embedded PNG via pypdf page.images[0].data; no pixel edits."
-    },
-    {
-      "file": "altair-dataset.png",
-      "pdf_page": 15,
-      "original_image_name": "Im4.png",
-      "width": 2474,
-      "height": 2014,
-      "byte_count": 298937,
-      "sha256": "dc38444b569f2ebba273875a77e3c07ca952213811337238a2112425f4bb095b",
       "extraction": "Original embedded PNG via pypdf page.images[0].data; no pixel edits."
     }
   ]

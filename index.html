@@ -8,13 +8,13 @@
       content="Cori Han — marketing, analytics, and information. Selected experience and projects in brand growth, user research, and accessible digital experiences."
     />
     <title>Cori Han | Portfolio</title>
-    <!-- 使用与第 9 周课堂练习相同的 Bootstrap 5.3.9 版本和组件。 -->
+    <!-- 这里用课堂练习的 Bootstrap 5.3.9。 -->
     <link rel="stylesheet" href="portfolio-assets/vendor/bootstrap.min.css" />
-    <!-- 正文字体保存在本地，离线打开时也能加载；大标题保留现有字体风格。 -->
+    <!-- 字体放在本地，没网也能加载。 -->
     <link rel="stylesheet" href="portfolio-assets/fonts/plus-jakarta-sans.css" />
-    <link rel="stylesheet" href="portfolio-assets/portfolio.css?v=20261203-review-2" />
+    <link rel="stylesheet" href="portfolio-assets/portfolio.css?v=20261203-cleanup" />
     <script src="portfolio-assets/vendor/bootstrap.bundle.min.js" defer></script>
-    <script src="portfolio-assets/portfolio.js?v=20261203-checklist" defer></script>
+    <script src="portfolio-assets/portfolio.js?v=20261203-cleanup" defer></script>
     <noscript
       ><style>
         .project-controls,
@@ -65,7 +65,7 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <!-- ==== 页头与主导航：开始 ==== -->
+    <!-- 页头与主导航 -->
     <header class="site-header">
       <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
         <div class="container-fluid site-container">
@@ -84,7 +84,7 @@
             <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse" id="main-navigation">
-            <!-- 六个一级导航使用 Bootstrap ms-auto 在桌面整体靠右排列。 -->
+            <!-- ms-auto 让桌面导航靠右。 -->
             <ul class="navbar-nav ms-auto">
               <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
               <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
@@ -97,10 +97,9 @@
         </div>
       </nav>
     </header>
-    <!-- ==== 页头与主导航：结束 ==== -->
 
     <main id="main" tabindex="-1">
-      <!-- ==== 自我介绍：开始 ==== -->
+      <!-- 自我介绍 -->
       <section id="about" class="hero section-anchor">
         <div class="container-fluid site-container">
           <div class="hero-topline">
@@ -122,7 +121,7 @@
               </p>
               <div class="hero-actions">
                 <a class="btn btn-dark" href="#projects">View Projects</a
-                ><a class="text-link" href="#contact">Contact Me </a>
+                ><a class="text-link" href="#contact">Contact Me</a>
               </div>
             </div>
           </div>
@@ -134,16 +133,15 @@
           </div>
         </div>
       </section>
-      <!-- ==== 自我介绍：结束 ==== -->
 
-      <!-- ==== 教育背景：开始 ==== -->
+      <!-- 教育背景 -->
       <section id="education" class="section-block section-anchor">
         <div class="container-fluid site-container">
           <div class="section-heading reveal">
             <p class="section-number">01 / LEARNING</p>
             <h2>EDUCATION<span class="accent-dot">.</span></h2>
           </div>
-          <!-- 每所学校精选三门相关课程；使用更宽的课程栏，窄屏时自然换行。 -->
+          <!-- 每所学校放三门课，手机上会自动换行。 -->
           <div class="education-list">
             <article class="education-row row g-3 reveal">
               <div class="col-12 col-lg-4">
@@ -181,9 +179,8 @@
           </div>
         </div>
       </section>
-      <!-- ==== 教育背景：结束 ==== -->
 
-      <!-- ==== 工作经历：开始 ==== -->
+      <!-- 工作经历 -->
       <section id="experience" class="section-block section-anchor experience-section">
         <div class="container-fluid site-container">
           <div class="section-heading reveal">
@@ -225,7 +222,7 @@
                   >
                 </div>
                 <div class="logo-panel">
-                  <!-- 品牌名已在图片旁显示，空 alt 避免读屏重复朗读。 -->
+                  <!-- 旁边已有品牌名，alt 留空就不会重复读。 -->
                   <div class="airbrush-lockup">
                     <img
                       src="portfolio-assets/logos/airbrush.png"
@@ -305,7 +302,7 @@
               </div>
             </article>
           </div>
-          <!-- 此项目计划于 2027 年 1 至 4 月开展，尚未开始，因此标注为即将开展的项目。 -->
+          <!-- 这个项目是 2027 年 1–4 月开始，暂时写 Upcoming。 -->
           <p class="upcoming-label">NEXT CHAPTER</p>
           <article class="card experience-card compact-experience reveal" id="experience-walkwithweb">
             <div class="experience-layout">
@@ -334,9 +331,8 @@
           </article>
         </div>
       </section>
-      <!-- ==== 工作经历：结束 ==== -->
 
-      <!-- ==== 项目展示：开始 ==== -->
+      <!-- 项目展示 -->
       <section id="projects" class="section-block section-anchor">
         <div class="container-fluid site-container">
           <div class="section-heading reveal">
@@ -347,7 +343,7 @@
               and research projects.
             </p>
           </div>
-          <!-- 项目名称分页始终可见；Bootstrap 负责手动横向轮播，不自动播放。 -->
+          <!-- 点项目名称切换卡片，不自动播放。 -->
           <div
             id="projects-carousel"
             class="carousel slide project-showcase"
@@ -443,7 +439,7 @@
                     <li><strong>2</strong><span>Models compared</span></li>
                   </ul>
 
-                  <!-- 每个按钮通过 data-bs-target 对应唯一面板；与顶部页面导航分开。 -->
+                  <!-- data-bs-target 要和下面面板的 id 对上。 -->
                   <ul
                     class="nav nav-tabs project-tabs"
                     id="uicrit-tabs"
@@ -519,7 +515,7 @@
                       aria-labelledby="uicrit-tools-tab"
                       tabindex="0"
                     >
-                      <!-- 真实 HTML 表格；表头与标题帮助读屏，响应式容器适配窄屏。 -->
+                      <!-- 工具用表格列出来，手机上可以横滑。 -->
                       <div class="table-responsive">
                         <table class="table tools-table">
                           <caption class="visually-hidden">
@@ -551,7 +547,7 @@
                       aria-labelledby="uicrit-visuals-tab"
                       tabindex="0"
                     >
-                      <!-- 图像直接提取自报告，保留原始内容和比例；图注使用简短英文。 -->
+                      <!-- 这些图来自原报告，保留原比例。 -->
                       <div class="swipe-gallery">
                         <div
                           id="analysis-gallery"
@@ -674,7 +670,7 @@
                     </div>
                   </div>
                   <div class="project-banner-footer">
-                    <!-- HTML 阅读版提供标题目录、文字说明和数据表；PDF 原件另行保留。 -->
+                    <!-- 这里链接到 HTML 报告和演示稿。 -->
                     <a
                       class="text-link"
                       href="portfolio-assets/documents/UI-Design-Quality-Report.html"
@@ -682,14 +678,6 @@
                       rel="noopener noreferrer"
                       >Read UI Quality Report <span class="file-type" aria-hidden="true">HTML</span
                       ><span class="visually-hidden"> (HTML, opens in a new tab)</span></a
-                    >
-                    <a
-                      class="text-link"
-                      href="portfolio-assets/documents/UI-Design-Quality-Report.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >View PDF Report <span class="file-type" aria-hidden="true">PDF</span
-                      ><span class="visually-hidden"> (PDF, opens in a new tab)</span></a
                     >
                     <a
                       class="text-link"
@@ -939,7 +927,7 @@
                       WRITTEN PROJECTS<br />Service planning<br />Qualitative UX research
                     </p>
                   </div>
-                  <!-- 两份书面成果归为一组，桌面左右并排，手机上下排列。 -->
+                  <!-- 两篇 paper 放一组：电脑并排，手机上下排。 -->
                   <div class="paper-pair">
                     <article class="card paper-card" id="project-library">
                       <p class="paper-type">PROJECT PROPOSAL</p>
@@ -981,16 +969,15 @@
           </div>
         </div>
       </section>
-      <!-- ==== 项目展示：结束 ==== -->
 
-      <!-- ==== 技能分类：开始 ==== -->
+      <!-- 技能分类 -->
       <section id="skills" class="section-block section-anchor skills-section">
         <div class="container-fluid site-container">
           <div class="section-heading reveal">
             <p class="section-number">04 / THE TOOLKIT</p>
             <h2>SKILLS &amp;<br />STRENGTHS<span class="accent-dot">.</span></h2>
           </div>
-          <!-- 使用课堂 Bootstrap Tabs：左侧分类、右侧内容；小屏幕改为两列分类按钮。 -->
+          <!-- 技能用 Bootstrap Tabs，手机上的分类按钮分两列。 -->
           <div class="skills-browser reveal">
             <div
               class="nav flex-column skills-nav"
@@ -1177,9 +1164,8 @@
           </div>
         </div>
       </section>
-      <!-- ==== 技能分类：结束 ==== -->
 
-      <!-- ==== 联系入口：开始 ==== -->
+      <!-- 联系入口 -->
       <section id="contact" class="section-block section-anchor contact-section">
         <div class="container-fluid site-container">
           <p class="section-number reveal">05 / START A CONVERSATION</p>
@@ -1195,8 +1181,8 @@
           </div>
           <div class="contact-links contact-three row g-0">
             <div class="col-12 col-sm-6 col-lg-4">
-              <a class="contact-link" href="mailto:cori.han@mail.mcgill.ca"
-                ><span><small>EMAIL</small><strong>cori.han@mail.mcgill.ca</strong></span
+              <a class="contact-link" href="mailto:cori.han1101@gmail.com"
+                ><span><small>EMAIL</small><strong>cori.han1101@gmail.com</strong></span
                 ><svg
                   class="action-icon"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1226,7 +1212,7 @@
                 ><span class="visually-hidden"> (opens in a new tab)</span></a
               >
             </div>
-            <!-- GitHub 个人主页来自当前仓库的远程地址，在新标签页打开。 -->
+            <!-- GitHub 在新标签页打开。 -->
             <div class="col-12 col-sm-6 col-lg-4">
               <a
                 class="contact-link"
@@ -1241,16 +1227,14 @@
           </div>
         </div>
       </section>
-      <!-- ==== 联系入口：结束 ==== -->
     </main>
 
-    <!-- ==== 页脚：开始 ==== -->
+    <!-- 页脚 -->
     <footer class="site-footer">
       <div class="container-fluid site-container">
         <span>CORI HAN / MONTRÉAL</span><span>Marketing · Analytics · Information</span
         ><a href="#about">BACK TO TOP <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
-    <!-- ==== 页脚：结束 ==== -->
   </body>
 </html>

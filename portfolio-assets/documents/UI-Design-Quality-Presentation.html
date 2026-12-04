@@ -11,7 +11,6 @@
     --negative: #ff6b6b;
     --neutral: #6c8cff;
     --secondary: #f0a500;
-    --tertiary: #a78bfa;
   }
 
   [data-theme="dark"] {
@@ -40,7 +39,6 @@
     --positive: #1ba36a;
     --negative: #e04848;
     --secondary: #c88400;
-    --tertiary: #7c5bbf;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -148,10 +146,6 @@
     background: var(--surface-2);
   }
 
-  .callout {
-    border-left: 4px solid var(--neutral);
-    padding-left: 1em;
-  }
 
   .two-col {
     display: grid;
@@ -195,7 +189,6 @@
   .highlight { color: var(--neutral); font-weight: 650; }
   .highlight--pos { color: var(--positive); font-weight: 650; }
   .highlight--neg { color: var(--negative); font-weight: 650; }
-  .highlight--sec { color: var(--secondary); font-weight: 650; }
 
   .emphasis-bar {
     margin-top: 1.2em;
@@ -228,25 +221,8 @@
 
   tr:last-child td { border-bottom: none; }
 
-  .metric-row {
-    display: flex;
-    gap: 0.9em;
-    flex-wrap: wrap;
-    margin-top: 0.6em;
-  }
 
-  .tag {
-    display: inline-block;
-    padding: 0.28em 0.7em;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 650;
-  }
 
-  .tag--blue { background: color-mix(in srgb, var(--neutral) 20%, transparent); color: var(--neutral); }
-  .tag--green { background: color-mix(in srgb, var(--positive) 20%, transparent); color: var(--positive); }
-  .tag--pink { background: color-mix(in srgb, var(--negative) 20%, transparent); color: var(--negative); }
-  .tag--orange { background: color-mix(in srgb, var(--secondary) 20%, transparent); color: var(--secondary); }
 
   .stat-grid {
     display: grid;
@@ -344,38 +320,8 @@
     font-weight: 650;
   }
 
-  .placeholder {
-    border: 2px dashed color-mix(in srgb, var(--neutral) 50%, transparent);
-    border-radius: var(--radius);
-    padding: 1.2em;
-    min-height: 260px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: color-mix(in srgb, var(--neutral) 7%, transparent);
-  }
 
-  .placeholder .title {
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: var(--neutral);
-    margin-bottom: 0.4em;
-  }
 
-  .status-pill {
-    display: inline-block;
-    padding: 0.22em 0.65em;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 750;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    background: color-mix(in srgb, var(--secondary) 22%, transparent);
-    color: var(--secondary);
-    margin-bottom: 0.7em;
-  }
 
   .result-hero {
     display: flex;
@@ -861,7 +807,6 @@
       <div class="card" style="display:flex; flex-direction:column; justify-content:center; align-items:flex-start;">
         <h3 style="color:var(--neutral)">Thank you! Questions?</h3>
         <p class="small">Reference source: UICrit dataset by Duan et al. (2024)</p>
-        <p class="small" style="margin-top:0.7em;">ruijie.han@mail.mcgill.ca<br>gainshin.hsiao@mail.mcgill.ca</p>
       </div>
     </div>
   </div>

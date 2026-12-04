@@ -1,42 +1,32 @@
-Cori Han | Portfolio 开发说明
+Cori Han | Portfolio — 自己看的笔记
 
-文件结构
-入口为仓库根目录 index.html；所有当前资源在同级 portfolio-assets/。
-浏览器标签页标题为 Cori Han | Portfolio。
-旧版、课堂练习和个人简历已移至网站仓库之外，保存在独立的本地备份目录。
-使用课堂 Bootstrap 5.3.9、本地字体和原始作品截图，无须构建工具。
+文件放哪
+打开 index.html 就是网站，样式、脚本和图片都在 portfolio-assets/。
+改外观看 portfolio.css，改交互看 portfolio.js，改文字和链接看 index.html。
+Bootstrap 用课堂的 5.3.9，本地字体也已放好，不需要额外安装。
+旧版本、课堂练习、简历和报告 PDF 都在网站仓库外的本地备份里。
 
-页面结构与课堂知识
-六个一级区块：About、Education、Experience、Projects、Skills、Contact。
-使用语义化 header、nav、main、section、article、footer，以及标题、段落、列表、图片和表格。
-Bootstrap 网格负责不同屏幕的列宽；导航折叠、项目轮播和标签页沿用 Bootstrap 组件。
-首页 View Projects 跳转 #projects，Contact Me 跳转 #contact；页脚提供回到顶部入口。
-工作经历使用按年份排列的横向卡片，Logo 放在右侧；手机自动调整为纵向布局。
+页面怎么走
+六个区块是 About、Education、Experience、Projects、Skills、Contact。
+View Projects 跳到 #projects，Contact Me 跳到 #contact，页脚可以回顶部。
+Experience 按年份排列，logo 放右侧；手机上改成上下排。
+Contact 用 Email、LinkedIn、GitHub；邮箱是 cori.han1101@gmail.com。
+Email 会打开邮件应用，站外链接在新标签页打开。
 
-项目与技能交互
-五个作品归入四组：Data Mining、UX/UI Design、E-commerce Accessibility、Service & Collaboration。
-最后一组并列呈现 Library 与 Notion 两篇书面成果，不制作尚未提供的下载链接。
-外层手动 Carousel 不自动播放；四个项目名称按钮使用 pagination 外观直接选择内容。
-Data Mining 的 Skills、Tools、Project Visuals 使用标签页；Tools 使用带标题和表头范围的 HTML 表格。
-两组图库使用原生横向滚动与 CSS scroll-snap，支持触控板、触摸、短线按钮与图库容器方向键。
-图库中的图片链接保留独立焦点，避免滚动后打开错误图片；当前图片同时通过短线颜色和粗细表示。
-Skills 使用六类标签页，桌面左右分栏，手机上方两列分类、下方内容。
+项目和技能怎么切换
+五个作品分成四组，Library 和 Notion 两篇 paper 放在最后一组。
+外层是 Bootstrap Carousel，点项目名称切换，不自动播放。
+Data Mining 的 Skills、Tools、Project Visuals 用 Tabs；Tools 里是 HTML 表格。
+报告只保留 HTML 阅读版，另有 HTML 演示稿。
+图片用 CSS scroll-snap 横滑，也能点短线或用方向键切换。
+Skills 有六类，电脑上分类在左、内容在右，手机上按钮放上方两列。
 
-阅读与可访问性
-页面文字最低 16px；首页领域标签和滚动提示 18px，向下箭头 24px。
-提供 Skip to content、可见键盘焦点、清晰标题顺序、描述性链接与新标签页提示。
-所有图片具有 alt；AirBrush 图标旁已有同名文字，因此使用空 alt 避免重复朗读。
-图表和作品截图提供文字描述；网页标题和普通正文使用真实 HTML 文字。
-导航、标签页和图库切换同步相应 aria 状态，手机菜单关闭后将焦点移到目标区块。
-系统要求减少动态效果时取消动画和平滑滚动；关闭脚本或打印时展开主要项目和技能内容。
-自定义源代码按功能分块，使用中文注释和统一缩进；第三方 Bootstrap 文件保留原样。
-
-公开信息与素材
-Contact 保留 Email、LinkedIn、GitHub 三项，不公开提供个人简历下载。
-Email 使用 mailto；站外链接使用新标签页及 noopener noreferrer。
-界面和作品阅读内容使用英文，自定义注释和本开发说明使用中文。
-原始数据图来源记录在 images/uicrit/figure-sources.json，不自行修改研究结果或新增未经核实的指标。
-本轮检查与修改仅在本地完成，未提交或推送代码。
-
-报告提供独立 HTML 阅读版，包含完整正文、章节目录、图表文字说明、表头数据表、参考文献与源码附录；原 PDF 作为另一个阅读选项保留。
-原文内部有少量数值/算法标注差异，阅读版用编辑说明指出，未自行更改研究数据。
+以后改的时候注意
+网页文字用英文，给自己看的备注用中文。
+正文至少 16px，首页底部标签和滚动提示是 18px。
+图片要写 alt；AirBrush 旁边已有品牌名，所以 alt 留空。
+保留键盘焦点样式、Skip to content 和按钮的 aria 信息。
+减少动画、关闭脚本和打印时的样式也要留着。
+换图片放到 images/，公司 logo 放到 logos/，来源记录和字体许可证一起保留。
+报告里的研究数据和源码按原文保留，有出入的地方已加 Editorial note。
+Bootstrap 的压缩文件不用手改，自己的样式写在 portfolio.css。

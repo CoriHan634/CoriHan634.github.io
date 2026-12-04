@@ -1,15 +1,14 @@
-// 与课堂练习相同，Bootstrap 负责导航栏折叠与手动轮播。
-// 本文件只添加渐进增强功能，核心内容仍保留在 HTML 中。
+// Bootstrap 处理菜单和项目轮播，这里补上页内跳转等细节。
 (() => {
   const menu = document.getElementById("main-navigation");
   const navLinks = document.querySelectorAll(".navbar .nav-link");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // 在小屏幕上点击页内链接后，关闭 Bootstrap 导航菜单。
+  // 手机菜单先收起，再跳到对应区块。
   navLinks.forEach((link) =>
     link.addEventListener("click", (event) => {
       if (menu.classList.contains("show") && window.bootstrap) {
-        // 等待菜单收起、高度稳定后，再计算锚点位置。
+        // 等菜单高度稳定，避免跳转位置被挤偏。
         event.preventDefault();
         menu.addEventListener(
           "hidden.bs.collapse",
@@ -28,7 +27,7 @@
     }),
   );
 
-  // 分类在桌面竖排、小屏横排；同步读屏方向，切换行为仍由 Bootstrap Tabs 处理。
+  // Skills 桌面竖排、手机横排，读屏方向跟着布局走。
   const skillsTabs = document.getElementById("skills-tabs");
   if (skillsTabs) {
     const skillsDesktop = window.matchMedia("(min-width: 768px)");
@@ -39,11 +38,11 @@
     skillsDesktop.addEventListener("change", updateSkillsOrientation);
   }
 
-  // 外层轮播只切换项目；内部标签页由 Bootstrap 独立处理方向键。
+  // 外层轮播关闭方向键，避免和项目里的 Tabs 抢按键。
   const showcase = document.getElementById("projects-carousel");
   if (showcase && window.bootstrap) {
     const slides = Array.from(showcase.querySelectorAll(":scope > .carousel-inner > .carousel-item"));
-    const pageButtons = Array.from(showcase.querySelectorAll(".project-pagination button"));
+    const pageButtons = showcase.querySelectorAll(".project-pagination button");
     const counter = document.getElementById("project-count");
     const projectCarousel = bootstrap.Carousel.getOrCreateInstance(showcase, {
       interval: false,
@@ -62,10 +61,10 @@
         else button.removeAttribute("aria-current");
       });
       counter.textContent = `Project ${event.to + 1} of ${slides.length}: ${slides[event.to].dataset.projectName}`;
-      // 如滑动前焦点位于旧项目内部，切换后将焦点交给新项目标题。
+      // 焦点如果还在旧项目里，就移到新标题。
       if (focusInsideOutgoingSlide) slides[event.to].querySelector("h3").focus({ preventScroll: true });
     });
-    // 保留项目锚点：直接打开某个项目地址时，先显示对应的轮播画面。
+    // 地址带项目锚点时，先切到对应卡片。
     function revealLinkedProject() {
       const target = document.getElementById(location.hash.slice(1));
       if (!target || !showcase.contains(target)) return;
@@ -76,11 +75,11 @@
     revealLinkedProject();
   }
 
-  // 浏览器原生横向滚动支持触控板；短线指示器同时兼顾鼠标和键盘。
+  // 图库保留原生横滑，短线按钮也能切图。
   document.querySelectorAll(".swipe-gallery").forEach((gallery) => {
     const track = gallery.querySelector(".gallery-track");
-    const pages = Array.from(track.querySelectorAll(".gallery-page"));
-    const indicators = Array.from(gallery.querySelectorAll(".gallery-dot"));
+    const pages = track.querySelectorAll(".gallery-page");
+    const indicators = gallery.querySelectorAll(".gallery-dot");
     const status = gallery.querySelector(".gallery-status");
     let current = 0;
     let scrollUpdateQueued = false;
@@ -114,7 +113,7 @@
       { passive: true },
     );
     track.addEventListener("keydown", (event) => {
-      // 只处理图库容器的按键，避免图片链接焦点留在上一张图上。
+      // 只接收图库本身的按键，不抢图片链接的焦点。
       if (event.target !== track) return;
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
@@ -124,11 +123,11 @@
       if (event.key === "End") next = pages.length - 1;
       showImage(Math.max(0, Math.min(pages.length - 1, next)));
     });
-    // 不阻止浏览器默认滑动，只阻止图库手势传给外层 Bootstrap 轮播。
+    // 图库手势留在图库里，不带动外层项目。
     ["pointerdown", "pointerup", "pointercancel", "touchstart", "touchmove", "touchend"].forEach((name) => {
       track.addEventListener(name, (event) => event.stopPropagation(), { passive: true });
     });
-    // 隐藏标签页重新显示及窗口变化后，仍对齐到同一张图。
+    // 窗口宽度变化或标签页重新显示时，留在当前图片。
     if ("ResizeObserver" in window) {
       let previousWidth = 0;
       new ResizeObserver(() => {
@@ -142,7 +141,7 @@
 
   if (!("IntersectionObserver" in window)) return;
 
-  // 仅执行一次轻微的入场动画；只有浏览器支持观察器时，才暂时隐藏待进入视口的内容。
+  // 内容进入视口后显示一次，不反复播放。
   const revealElements = document.querySelectorAll(".reveal");
   const revealObserver = new IntersectionObserver(
     (entries) => {
@@ -170,8 +169,8 @@
     }
   });
 
-  // 根据固定导航下方的阅读位置更新下划线；避免百分比观察范围在宽屏上失效。
-  const sections = Array.from(document.querySelectorAll("main > section"));
+  // 用导航下方的阅读位置判断当前区块。
+  const sections = document.querySelectorAll("main > section");
   let navigationUpdateQueued = false;
   function updateNavigation() {
     const readingLine = Math.min(160, window.innerHeight * 0.3);
@@ -188,7 +187,7 @@
     });
     navigationUpdateQueued = false;
   }
-  // 每帧最多更新一次，减少滚动时重复读取布局的次数。
+  // 同一帧只更新一次导航。
   function scheduleNavigationUpdate() {
     if (navigationUpdateQueued) return;
     navigationUpdateQueued = true;

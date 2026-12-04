@@ -9,7 +9,7 @@
     />
     <title>Predicting Mobile UI Design Quality with UICrit Dataset | Full Report</title>
     <style>
-      /* 独立阅读样式：正文至少 16px，保留浏览器缩放及较大的用户默认字号。 */
+      /* 正文至少 16px，也跟着浏览器的字号设置走。 */
       :root {
         color-scheme: light;
       }
@@ -140,7 +140,7 @@
       .figure-description p:last-child {
         margin-bottom: 0;
       }
-      /* 表格与代码各自横向滚动，窄屏不会让整页被长行撑宽。 */
+      /* 表格和代码太宽时，只在各自框里横滑。 */
       .table-scroll {
         max-width: 100%;
         overflow-x: auto;
@@ -218,7 +218,7 @@
           padding: 0.6rem;
         }
       }
-      /* 打印展开代码及表格，保留全部章节，不隐藏报告内容。 */
+      /* 打印时把表格和代码展开，避免内容被截掉。 */
       @media print {
         body {
           background: white;
@@ -271,14 +271,11 @@
   </head>
   <body>
     <a class="skip-link" href="#report">Skip to the report</a>
-    <!-- 页头只保留作者姓名，不复制原 PDF 封面的私人邮箱。 -->
+    <!-- 这里保留作者名字，不放学校邮箱。 -->
     <header id="top">
       <div class="reading-width">
         <div class="document-links">
           <a href="../../index.html#project-uicrit">Back to the UI Quality project</a>
-          <a href="./UI-Design-Quality-Report.pdf" target="_blank" rel="noopener noreferrer"
-            >Open original report (PDF)<span class="sr-only"> (opens in a new tab)</span></a
-          >
         </div>
         <h1>Predicting Mobile UI Design Quality with UICrit Dataset</h1>
         <p class="authors">Cori Ruijie Han · Gainshin Hsiao</p>
@@ -313,7 +310,7 @@
           <li><a href="#appendix-b">Appendix B: Python Code</a></li>
         </ul>
       </nav>
-      <!-- 正文、文献与附录均由原始报告转写；新增说明明确标为编辑注。 -->
+      <!-- 下面是原报告内容，补充说明标成 Editorial note。 -->
       <section aria-labelledby="abstract">
         <h2 id="abstract">Abstract</h2>
 
