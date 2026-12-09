@@ -4,7 +4,7 @@ Cori Han | Portfolio — 自己看的笔记
 打开 index.html 就是网站，样式、脚本和图片都在 portfolio-assets/。
 改外观看 portfolio.css，改交互看 portfolio.js，改文字和链接看 index.html。
 Bootstrap 用课堂的 5.3.9，本地字体也已放好，不需要额外安装。
-旧版本、课堂练习、简历和报告 PDF 都在网站仓库外的本地备份里。
+
 
 页面怎么走
 六个区块是 About、Education、Experience、Projects、Skills、Contact。
@@ -26,9 +26,9 @@ Skills 有六类，电脑上分类在左、内容在右，手机上按钮放上�
 以后改的时候注意
 网页文字用英文，给自己看的备注用中文。
 正文至少 16px，首页底部标签和滚动提示是 18px。
-图片要写 alt；AirBrush 旁边已有品牌名，所以 alt 留空。
+图片要写 alt；公司 logo 写品牌名，方便读屏时理解。
 保留键盘焦点样式、Skip to content 和按钮的 aria 信息。
 减少动画、关闭脚本和打印时的样式也要留着。
-换图片放到 images/，公司 logo 放到 logos/，来源记录和字体许可证一起保留。
+换图片放到 images/，公司 logo 放到 logos/。字体许可证要保留。
 报告里的研究数据和源码按原文保留，有出入的地方已加 Editorial note。
 Bootstrap 的压缩文件不用手改，自己的样式写在 portfolio.css。

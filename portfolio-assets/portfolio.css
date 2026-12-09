@@ -508,23 +508,6 @@ h2 {
   transform: scale(1.025);
 }
 
-.airbrush-lockup {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.logo-panel .airbrush-lockup img {
-  width: 56px;
-  height: 56px;
-}
-
-.airbrush-lockup span {
-  font-size: clamp(24px, 2.5vw, 34px);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-}
-
 .compact-experience .experience-copy {
   padding-top: 27px;
   padding-bottom: 27px;
@@ -867,6 +850,13 @@ h2 {
 
 .experience-layout .logo-panel {
   padding: 30px;
+}
+
+/* 公司 logo 按原比例缩放，手机上也不拉伸。 */
+.experience-layout .logo-panel .company-wordmark {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
 }
 
 .experience-layout .experience-copy,
@@ -1263,11 +1253,6 @@ h2 {
   .experience-layout .logo-panel img {
     max-width: 200px;
     height: 65px;
-  }
-
-  .experience-layout .airbrush-lockup img {
-    width: 48px;
-    height: 48px;
   }
 
   .project-controls nav {
