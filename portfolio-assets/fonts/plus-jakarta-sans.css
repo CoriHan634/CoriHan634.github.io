@@ -1,4 +1,4 @@
-/* 这份字体补充其他带重音的字母。 */
+
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;
@@ -10,7 +10,7 @@
     U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* 这份字体用于英文和 Montréal 这类常见写法。 */
+
 @font-face {
   font-family: "Plus Jakarta Sans";
   font-style: normal;

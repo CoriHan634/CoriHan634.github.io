@@ -1,14 +1,15 @@
-// Bootstrap 处理菜单和项目轮播，这里补上页内跳转等细节。
+// Bootstrap 处理菜单和项目轮播，这里补充页内跳转等细节
 (() => {
   const menu = document.getElementById("main-navigation");
   const navLinks = document.querySelectorAll(".navbar .nav-link");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // 手机菜单先收起，再跳到对应区块。
+
+  // 手机菜单收起后，再跳到对应区块
   navLinks.forEach((link) =>
     link.addEventListener("click", (event) => {
       if (menu.classList.contains("show") && window.bootstrap) {
-        // 等菜单高度稳定，避免跳转位置被挤偏。
+        // 等菜单高度稳定，再计算跳转位置
         event.preventDefault();
         menu.addEventListener(
           "hidden.bs.collapse",
@@ -27,18 +28,22 @@
     }),
   );
 
-  // Skills 桌面竖排、手机横排，读屏方向跟着布局走。
+
+  // Skills 分类换方向时，同步告诉读屏软件
   const skillsTabs = document.getElementById("skills-tabs");
   if (skillsTabs) {
     const skillsDesktop = window.matchMedia("(min-width: 768px)");
+
     function updateSkillsOrientation() {
       skillsTabs.setAttribute("aria-orientation", skillsDesktop.matches ? "vertical" : "horizontal");
     }
+
     updateSkillsOrientation();
     skillsDesktop.addEventListener("change", updateSkillsOrientation);
   }
 
-  // 外层轮播关闭方向键，避免和项目里的 Tabs 抢按键。
+
+  // 外层轮播不用方向键，留给里面的 Tabs
   const showcase = document.getElementById("projects-carousel");
   if (showcase && window.bootstrap) {
     const slides = Array.from(showcase.querySelectorAll(":scope > .carousel-inner > .carousel-item"));
@@ -50,10 +55,12 @@
       keyboard: false,
       touch: true,
     });
+
     let focusInsideOutgoingSlide = false;
     showcase.addEventListener("slide.bs.carousel", (event) => {
       focusInsideOutgoingSlide = slides[event.from].contains(document.activeElement);
     });
+
     showcase.addEventListener("slid.bs.carousel", (event) => {
       pageButtons.forEach((button, index) => {
         button.closest(".page-item").classList.toggle("active", index === event.to);
@@ -61,21 +68,24 @@
         else button.removeAttribute("aria-current");
       });
       counter.textContent = `Project ${event.to + 1} of ${slides.length}: ${slides[event.to].dataset.projectName}`;
-      // 焦点如果还在旧项目里，就移到新标题。
+      // 焦点还在旧项目里时，移到新标题
       if (focusInsideOutgoingSlide) slides[event.to].querySelector("h3").focus({ preventScroll: true });
     });
-    // 地址带项目锚点时，先切到对应卡片。
+
+    // 地址带项目锚点时，先显示对应卡片
     function revealLinkedProject() {
       const target = document.getElementById(location.hash.slice(1));
       if (!target || !showcase.contains(target)) return;
       const slide = target.closest(".carousel-item");
       if (slide) projectCarousel.to(slides.indexOf(slide));
     }
+
     window.addEventListener("hashchange", revealLinkedProject);
     revealLinkedProject();
   }
 
-  // 图库保留原生横滑，短线按钮也能切图。
+
+  // 图库可以横滑，也可以点短线切图
   document.querySelectorAll(".swipe-gallery").forEach((gallery) => {
     const track = gallery.querySelector(".gallery-track");
     const pages = track.querySelectorAll(".gallery-page");
@@ -83,6 +93,7 @@
     const status = gallery.querySelector(".gallery-status");
     let current = 0;
     let scrollUpdateQueued = false;
+
     function updateIndicator() {
       if (!track.clientWidth) return;
       current = Math.max(0, Math.min(pages.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
@@ -93,12 +104,14 @@
       });
       status.textContent = pages[current].getAttribute("aria-label");
     }
+
     function showImage(index, animate = true) {
       track.scrollTo({
         left: track.clientWidth * index,
         behavior: animate && !reducedMotion.matches ? "smooth" : "instant",
       });
     }
+
     indicators.forEach((button, index) => button.addEventListener("click", () => showImage(index)));
     track.addEventListener(
       "scroll",
@@ -112,8 +125,9 @@
       },
       { passive: true },
     );
+
     track.addEventListener("keydown", (event) => {
-      // 只接收图库本身的按键，不抢图片链接的焦点。
+      // 只处理图库本身的按键，不抢图片链接的焦点
       if (event.target !== track) return;
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
@@ -123,11 +137,13 @@
       if (event.key === "End") next = pages.length - 1;
       showImage(Math.max(0, Math.min(pages.length - 1, next)));
     });
-    // 图库手势留在图库里，不带动外层项目。
+
+    // 图库手势不传给外层项目
     ["pointerdown", "pointerup", "pointercancel", "touchstart", "touchmove", "touchend"].forEach((name) => {
       track.addEventListener(name, (event) => event.stopPropagation(), { passive: true });
     });
-    // 窗口宽度变化或标签页重新显示时，留在当前图片。
+
+    // 窗口变宽或标签页重新打开时，仍对齐当前图片
     if ("ResizeObserver" in window) {
       let previousWidth = 0;
       new ResizeObserver(() => {
@@ -141,7 +157,8 @@
 
   if (!("IntersectionObserver" in window)) return;
 
-  // 内容进入视口后显示一次，不反复播放。
+
+  // 区块第一次进入画面时显示，不反复播放
   const revealElements = document.querySelectorAll(".reveal");
   const revealObserver = new IntersectionObserver(
     (entries) => {
@@ -162,6 +179,7 @@
       revealObserver.observe(element);
     });
   }
+
   reducedMotion.addEventListener("change", (event) => {
     if (event.matches) {
       revealElements.forEach((element) => element.classList.remove("is-pending"));
@@ -169,9 +187,11 @@
     }
   });
 
-  // 用导航下方的阅读位置判断当前区块。
+
+  // 看导航下方正在读哪一块，更新导航下划线
   const sections = document.querySelectorAll("main > section");
   let navigationUpdateQueued = false;
+
   function updateNavigation() {
     const readingLine = Math.min(160, window.innerHeight * 0.3);
     let currentSection = sections[0];
@@ -187,12 +207,14 @@
     });
     navigationUpdateQueued = false;
   }
-  // 同一帧只更新一次导航。
+
+  // 同一帧只更新一次导航
   function scheduleNavigationUpdate() {
     if (navigationUpdateQueued) return;
     navigationUpdateQueued = true;
     window.requestAnimationFrame(updateNavigation);
   }
+
   window.addEventListener("scroll", scheduleNavigationUpdate, { passive: true });
   window.addEventListener("resize", scheduleNavigationUpdate);
   updateNavigation();
